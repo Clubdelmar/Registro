@@ -50,3 +50,11 @@ Probar con Playwright (Chromium ya instalado) sobre `index.html` local:
 - Decisiones tomadas: referencia = APELLIDO-AAAAMMDD de entrada; fecha de contrato = fecha de la declaración; todas las personas con rol `VI`; el menor usa la dirección y contacto del titular; el parentesco se envía en el titular (p. ej. `PM`) y el inverso en el menor (`HJ`), porque el manual y el ejemplo oficial se contradicen; «Permiso de residencia» → `OTRO`.
 - Países y nacionalidades: tabla `PAISES` (ISO 3166-1 alfa-3, validada con la lista ISO). El código INE del municipio (residentes en España) se escribe a mano al exportar.
 - No verificado: que el portal acepte el fichero; la primera vez, subir uno de prueba y revisar los errores que marque.
+
+## Segundo alojamiento: Góngora 4 (`gongora4/`)
+- Copia independiente en `gongora4/index.html` (+ su `manifest.webmanifest`, usa los iconos de `../icons/`). URL: https://clubdelmar.github.io/Registro/gongora4/ . Club Del Mar no se toca.
+- Hasta 5 personas (`MAX_VIAJEROS`), adultos o niños; el titular debe ser mayor de edad. Datos fijos en la constante `ALOJ` (NRA y dirección **pendientes**).
+- JSON propio `{alojamiento, viajeros:[…], declaracion, meta}` con `meta.version` `2.0`; sin campos vacíos para acortar el mensaje. El visor rechaza JSON de Club Del Mar.
+- Menor = menos de 18 años a la fecha de entrada: solo nombre, apellido, fecha de nacimiento y parentesco. Viajero sin dirección o contacto propio → usa los del titular. El titular lleva el parentesco del primer menor.
+- Mensaje de 5 viajeros ≈ 1.350 caracteres (URL ≈ 2.200). Plan B en la página: botón «Copiar mensaje» por si WhatsApp abre el chat vacío o lo corta.
+- Un arreglo en la parte común (SES, países…) hay que hacerlo en los dos `index.html`.

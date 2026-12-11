@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Registro de Viajeros — Góngora 4</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B3F6E">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Registro G4">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --azul:#1B3F6E;--azul-med:#2563A8;--azul-claro:#EFF6FF;--azul-brd:#BFDBFE;
+  --gris-bg:#F1F5F9;--gris-brd:#CBD5E1;--gris-txt:#64748B;--negro:#0F172A;
+  --verde:#059669;--rojo:#DC2626;--ambar-bg:#FFFBEB;--ambar-brd:#FDE68A;
+  --radio:8px;--wa:#25D366;
+}
+html{font-size:15px;-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--gris-bg);color:var(--negro);padding:0 0 3rem}
+header{background:var(--azul);color:#fff;padding:1.1rem 1rem 1rem;border-bottom:3px solid #0F2A4A}
+header h1{font-size:1rem;font-weight:700}
+header p{font-size:.68rem;color:#93C5FD;margin-top:.25rem;line-height:1.4}
+.aviso-prop{background:#0F2A4A;color:#93C5FD;padding:.55rem 1rem;font-size:.68rem;text-align:center;border-bottom:1px solid #1e3a5f}
+.wrap{max-width:620px;margin:0 auto;padding:.85rem .75rem}
+.seccion{background:#fff;border:1px solid var(--gris-brd);border-radius:var(--radio);margin-bottom:1rem;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sec-head{padding:.6rem .9rem;display:flex;align-items:center;gap:.5rem;font-size:.73rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.sec-head.azul{background:var(--azul);color:#fff}
+.sec-head.verde{background:#065F46;color:#fff}
+.sec-head.gris{background:#334155;color:#fff}
+.sec-head.naranja{background:#92400E;color:#fff}
+.sec-head .num{background:rgba(255,255,255,.18);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0}
+.sec-body{padding:.85rem .9rem}
+.aviso{background:var(--ambar-bg);border:1px solid var(--ambar-brd);border-radius:6px;padding:.5rem .75rem;font-size:.7rem;color:#78350F;line-height:1.5;margin-bottom:.75rem}
+.aviso-bloq{background:#EFF6FF;border:1px solid var(--azul-brd);border-radius:6px;padding:.45rem .75rem;font-size:.68rem;color:#1e40af;line-height:1.5;margin-bottom:.75rem}
+.f{display:flex;flex-direction:column;gap:.22rem;margin-bottom:.65rem}
+.f:last-child{margin-bottom:0}
+.f label{font-size:.67rem;font-weight:700;color:var(--azul);display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;line-height:1.3}
+.f label .en{font-weight:400;color:var(--gris-txt);font-size:.62rem}
+.req{color:var(--rojo);font-size:.75rem}
+.hint{font-weight:400;color:var(--gris-txt);font-size:.62rem}
+.f input,.f select{font-family:inherit;font-size:.85rem;padding:.52rem .65rem;border-radius:6px;border:1.5px solid var(--gris-brd);background:#fff;color:var(--negro);outline:none;width:100%;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+.f input:focus,.f select:focus{border-color:var(--azul-med);box-shadow:0 0 0 3px rgba(37,99,168,.12)}
+.f input::placeholder{color:#B0BAC9}
+.f input[readonly]{background:#F1F5F9;color:#475569;border-color:#CBD5E1;cursor:default}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath fill='%2364748B' d='M5 7L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center;padding-right:1.8rem}
+/* Nacionalidad autocomplete */
+.nac-wrap{position:relative}
+.nac-wrap input{width:100%}
+.nac-drop{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--azul-med);border-top:none;border-radius:0 0 6px 6px;max-height:180px;overflow-y:auto;z-index:100;display:none;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.nac-drop.open{display:block}
+.nac-item{padding:.45rem .65rem;font-size:.82rem;cursor:pointer;color:var(--negro)}
+.nac-item:hover,.nac-item.sel{background:var(--azul-claro);color:var(--azul)}
+.g2{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+.g3{display:grid;gap:.6rem;grid-template-columns:1fr 1fr 1fr}
+@media(max-width:460px){.g2,.g3{grid-template-columns:1fr}}
+.viajero-block{border:1px solid var(--azul-brd);border-radius:6px;padding:.75rem .8rem;margin-bottom:.75rem;background:#FAFCFF}
+.viajero-block:last-child{margin-bottom:0}
+.vj-title{font-size:.72rem;font-weight:700;color:var(--azul);margin-bottom:.65rem;display:flex;align-items:center;gap:.4rem}
+.vj-num{background:var(--azul);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0}
+.declaracion{background:#F0FDF4;border:1.5px solid #6EE7B7;border-radius:var(--radio);padding:.85rem .9rem;margin-bottom:.75rem}
+.declaracion p{font-size:.73rem;color:#064E3B;line-height:1.6;margin-bottom:.6rem}
+.declaracion strong{color:#065F46}
+.check-row{display:flex;align-items:flex-start;gap:.55rem;margin-top:.4rem}
+.check-row input[type=checkbox]{width:18px;height:18px;margin-top:.08rem;flex-shrink:0;accent-color:var(--verde);cursor:pointer}
+.check-row label{font-size:.73rem;color:#065F46;font-weight:600;line-height:1.4;cursor:pointer}
+.visor-banner{background:#065F46;color:#fff;padding:.7rem .9rem;border-radius:var(--radio);margin-bottom:1rem;font-size:.78rem;font-weight:600;display:none;align-items:center;gap:.5rem}
+.visor-banner.on{display:flex}
+.btn-wa{width:100%;padding:.9rem;background:var(--wa);color:#fff;border:none;border-radius:var(--radio);font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:background .15s;margin-top:.5rem;-webkit-appearance:none}
+.btn-wa:hover{background:#1ebe5d}
+.btn-sec{width:100%;margin-top:.5rem;padding:.65rem;border:none;border-radius:var(--radio);font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-gris{background:var(--gris-bg);color:var(--azul);border:1.5px solid var(--azul-brd)!important}
+#file-input{display:none}
+.gen-box{background:#fff;border:2px solid var(--azul-brd);border-radius:var(--radio);padding:1rem;margin-bottom:1rem;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.gen-box h2{font-size:.85rem;font-weight:700;color:var(--azul);margin-bottom:.75rem}
+.enlace-resultado{background:#0F2A4A;border-radius:6px;padding:.75rem .9rem;margin-top:.75rem;display:none}
+.enlace-resultado p{font-size:.65rem;color:#93C5FD;margin-bottom:.35rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.enlace-resultado code{display:block;color:#6EE7B7;font-size:.67rem;word-break:break-all;line-height:1.6;font-family:'Courier New',monospace}
+.btn-copiar-enlace{width:100%;margin-top:.6rem;padding:.6rem;background:var(--wa);color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.35rem}
+.btn-wa-directo{width:100%;margin-top:.4rem;padding:.6rem;background:var(--azul);color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.35rem}
+/* JSON paste area */
+.json-area{width:100%;min-height:100px;font-family:'Courier New',monospace;font-size:.72rem;padding:.6rem;border:1.5px solid var(--gris-brd);border-radius:6px;outline:none;resize:vertical;color:var(--negro);margin-top:.5rem}
+.json-area:focus{border-color:var(--azul-med)}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(12px);background:var(--negro);color:#fff;padding:.55rem 1.1rem;border-radius:20px;font-size:.78rem;font-weight:500;opacity:0;transition:opacity .25s,transform .25s;z-index:999;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.v{background:var(--verde)}
+#toast.r{background:var(--rojo)}
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 Registro de Viajeros — Góngora 4</h1>
+  <p>Real Decreto 933/2021 · SES.HOSPEDAJES · Ministerio del Interior</p>
+</header>
+<div class="aviso-prop" id="modo-aviso">🔒 Nombre, NRA y dirección fijos · ✏️ Rellena los campos en blanco</div>
+<div class="wrap">
+
+<!-- ══ MODO PROPIETARIO ══ -->
+<div id="pantalla-propietario" style="display:none">
+  <div class="gen-box">
+    <h2>🔗 Generar enlace para el huésped / Generate guest link</h2>
+    <div class="g2">
+      <div class="f"><label>Fecha entrada <span class="en">/ Check-in date</span> <span class="req">*</span></label><input type="date" id="gen_entrada"></div>
+      <div class="f"><label>Fecha salida <span class="en">/ Check-out date</span> <span class="req">*</span></label><input type="date" id="gen_salida"></div>
+    </div>
+    <div class="f"><label>Método de pago <span class="en">/ Payment method</span> <span class="req">*</span></label>
+      <select id="gen_pago">
+        <option value="">— Selecciona / Select —</option>
+        <option>Tarjeta de crédito/débito / Credit-Debit card</option>
+        <option>Transferencia bancaria / Bank transfer</option>
+        <option>Efectivo / Cash</option>
+        <option>Plataforma online (Airbnb, Booking…)</option>
+        <option>Otro / Other</option>
+      </select>
+    </div>
+    <button class="btn-wa" onclick="generarEnlace()" style="margin-top:.6rem">🔗 Generar enlace / Generate link</button>
+    <div class="enlace-resultado" id="enlace-resultado">
+      <p>✅ Enlace listo — cópialo y mándalo al huésped</p>
+      <code id="enlace-texto"></code>
+      <button class="btn-copiar-enlace" onclick="copiarEnlace()">📋 Copiar enlace / Copy link</button>
+      <button class="btn-wa-directo" onclick="abrirWAConEnlace()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.168 1.61 5.943L0 24l6.234-1.586A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.374l-.36-.214-3.7.942.987-3.596-.235-.37A9.818 9.818 0 1112 21.818z"/></svg>
+        Enviar al huésped por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="sec-head naranja"><span class="num">📋</span> Cargar registro del huésped</div>
+    <div class="sec-body">
+      <div class="aviso-bloq">Opción A: pega el texto JSON recibido por WhatsApp. &nbsp;Opción B: carga directamente el fichero .json guardado.</div>
+
+      <div style="font-size:.68rem;font-weight:700;color:var(--azul);margin-bottom:.3rem;margin-top:.1rem">A) Pegar texto / Paste text</div>
+      <textarea class="json-area" id="json-paste" placeholder='Pega aquí el JSON recibido por WhatsApp / Paste here the JSON received via WhatsApp...'></textarea>
+      <button class="btn-sec btn-azul" onclick="cargarJSONTexto()" style="margin-top:.4rem">📋 Cargar texto / Load text</button>
+
+      <div style="font-size:.68rem;font-weight:700;color:var(--azul);margin-bottom:.3rem;margin-top:.8rem">B) Cargar fichero / Load file</div>
+      <button class="btn-sec" style="background:#334155;color:#fff;margin-top:0" onclick="document.getElementById('file-input').click()">📎 Seleccionar fichero .json / Select .json file</button>
+      <input type="file" id="file-input" accept=".json" onchange="cargarFicheroJSON(event)">
+
+      <div style="border-top:1px solid var(--gris-brd);margin:.75rem 0"></div>
+      <button class="btn-sec" style="background:#065F46;color:#fff;margin-top:0" onclick="descargarJSON()">💾 Descargar JSON / Download JSON</button>
+      <button class="btn-sec btn-gris" onclick="limpiarVisor()">↩ Limpiar / Clear</button>
+    </div>
+  </div>
+
+  <div id="visor-formulario" style="display:none"></div>
+</div>
+
+<!-- ══ MODO HUÉSPED ══ -->
+<div id="pantalla-huesped">
+  <div class="visor-banner" id="visor-banner"></div>
+
+  <!-- A. ALOJAMIENTO -->
+  <div class="seccion">
+    <div class="sec-head azul"><span class="num">A</span> Datos del alojamiento / Accommodation details</div>
+    <div class="sec-body">
+      <div class="aviso-bloq">🔒 Nombre, registro y dirección: fijos. &nbsp;✏️ Fechas y pago pre-rellenados por el propietario / Pre-filled by the host.</div>
+      <div class="g2">
+        <div class="f"><label>Nombre / Name</label><input id="nom_aloj" readonly tabindex="-1"></div>
+        <div class="f"><label>Nº Registro / Registration No.</label><input id="nra" readonly tabindex="-1"></div>
+      </div>
+      <div class="f"><label>Dirección / Address</label><input id="dir_aloj" readonly tabindex="-1"></div>
+      <div class="f"><label>Método de pago / Payment method</label><input id="metodo_pago" readonly tabindex="-1"></div>
+      <div class="g2">
+        <div class="f"><label>Fecha entrada / Check-in</label><input type="date" id="fecha_entrada" readonly tabindex="-1"></div>
+        <div class="f"><label>Fecha salida / Check-out</label><input type="date" id="fecha_salida" readonly tabindex="-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. VIAJEROS -->
+  <div class="seccion">
+    <div class="sec-head verde"><span class="num">B</span> Datos de los viajeros / Guest details — máx. 5</div>
+    <div class="sec-body">
+      <div class="aviso">Hasta 5 personas en total, adultos o niños. El Viajero 1 es el titular (adulto). Para niños menores de 18 basta con nombre, apellidos, fecha de nacimiento y parentesco. / Up to 5 people, adults or children. Guest 1 is the main contact (adult). For children under 18, name, surname, date of birth and relationship are enough.</div>
+
+      <!-- VIAJERO 1 -->
+      <div class="viajero-block">
+        <div class="vj-title"><span class="vj-num">1</span> Viajero 1 — Titular / Main guest</div>
+        <div class="g3">
+          <div class="f"><label>Nombre <span class="en">/ First name</span> <span class="req">*</span></label><input id="t_nombre" autocomplete="given-name"></div>
+          <div class="f"><label>Primer apellido <span class="en">/ Last name</span> <span class="req">*</span></label><input id="t_ap1" autocomplete="family-name"></div>
+          <div class="f"><label>Segundo apellido <span class="en">/ 2nd last name</span> <span class="hint">(España/Spain)</span></label><input id="t_ap2"></div>
+        </div>
+        <div class="g3">
+          <div class="f"><label>Fecha nacimiento <span class="en">/ Date of birth</span> <span class="req">*</span></label><input type="date" id="t_fnac"></div>
+          <div class="f"><label>Sexo <span class="en">/ Sex</span> <span class="req">*</span></label><select id="t_sexo"><option value="">—</option><option value="H">Hombre / Male</option><option value="M">Mujer / Female</option><option value="O">Otro / Other</option></select></div>
+          <div class="f"><label>Nacionalidad <span class="en">/ Nationality</span> <span class="req">*</span></label>
+            <div class="nac-wrap">
+              <input type="text" id="t_nac" placeholder="Escribe / Type..." autocomplete="off" oninput="filtrarNac(this,'t_nac_drop')" onfocus="filtrarNac(this,'t_nac_drop')" onblur="cerrarDrop('t_nac_drop')">
+              <div class="nac-drop" id="t_nac_drop"></div>
+            </div>
+          </div>
+        </div>
+        <div class="g3">
+          <div class="f"><label>Tipo documento <span class="en">/ Doc. type</span> <span class="req">*</span></label>
+            <select id="t_tdoc"><option value="">—</option><option>DNI</option><option>NIE</option><option>Pasaporte / Passport</option><option>Permiso residencia / Residence permit</option><option>Otro / Other</option></select>
+          </div>
+          <div class="f"><label>Nº documento <span class="en">/ Doc. number</span> <span class="req">*</span></label><input id="t_ndoc" placeholder="12345678A"></div>
+          <div class="f"><label>Nº soporte <span class="en">/ Support no.</span> <span class="hint">Solo DNI/NIE · Only Spanish ID</span></label><input id="t_soporte" placeholder="AAA000000"></div>
+        </div>
+        <div class="f"><label>Dirección habitual <span class="en">/ Home address</span> <span class="req">*</span></label><input id="t_dir" placeholder="Calle/Street, número/number..."></div>
+        <div class="g3">
+          <div class="f"><label>Código postal <span class="en">/ Postcode</span> <span class="req">*</span></label><input id="t_cp" autocomplete="postal-code"></div>
+          <div class="f"><label>Municipio <span class="en">/ City</span> <span class="req">*</span></label><input id="t_municipio"></div>
+          <div class="f"><label>País <span class="en">/ Country</span> <span class="req">*</span></label><div class="nac-wrap"><input type="text" id="t_pais" placeholder="Escribe / Type..." autocomplete="off" oninput="filtrarNac(this,'t_pais_drop',NOMBRES_PAIS)" onfocus="filtrarNac(this,'t_pais_drop',NOMBRES_PAIS)" onblur="cerrarDrop('t_pais_drop')"><div class="nac-drop" id="t_pais_drop"></div></div></div>
+        </div>
+        <div class="g3">
+          <div class="f"><label>Teléfono móvil <span class="en">/ Mobile phone</span> <span class="req">*</span></label><input type="tel" id="t_movil" placeholder="+34 600 000 000"></div>
+          <div class="f"><label>Email <span class="req">*</span></label><input type="email" id="t_email" placeholder="correo@ejemplo.com"></div>
+          <div class="f"><label>Teléfono fijo <span class="en">/ Landline</span> <span class="hint">(opcional)</span></label><input type="tel" id="t_fijo"></div>
+        </div>
+      </div>
+
+      <div id="otros-viajeros"></div>
+      <button type="button" class="btn-sec btn-gris" id="btn-add" onclick="mostrarSiguiente()">➕ Añadir otro viajero / Add another guest</button>
+    </div>
+  </div>
+
+  <!-- D. DECLARACIÓN -->
+  <div class="seccion">
+    <div class="sec-head azul"><span class="num">D</span> Declaración / Declaration</div>
+    <div class="sec-body">
+      <div class="declaracion">
+        <p>El/La firmante declara que todos los datos son <strong>verídicos y completos</strong>, y consiente su comunicación a las FCSE conforme a la <strong>LO 4/2015</strong> y el <strong>RD 933/2021</strong>. Tratamiento según <strong>RGPD (UE) 2016/679</strong> y <strong>LO 3/2018</strong>.<br><br>
+        <em>The undersigned declares that all data provided is <strong>truthful and complete</strong>, and consents to its communication to the Spanish Security Forces under <strong>LO 4/2015</strong> and <strong>RD 933/2021</strong>. Data processed under <strong>GDPR (EU) 2016/679</strong>.</em></p>
+        <div class="check-row">
+          <input type="checkbox" id="acepto">
+          <label for="acepto">Acepto / I accept — Confirmo que los datos son verídicos / I confirm the data is truthful.</label>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="f"><label>Lugar <span class="en">/ Place</span> <span class="req">*</span></label><input id="firma_lugar" placeholder="Ciudad / City…"></div>
+        <div class="f"><label>Fecha <span class="en">/ Date</span> <span class="req">*</span></label><input type="date" id="firma_fecha"></div>
+      </div>
+      <div class="f" style="margin-top:.5rem"><label>Nombre del declarante <span class="en">/ Full name of declarant</span> <span class="req">*</span></label><input id="firma_nombre" placeholder="Nombre y apellidos / Full name"></div>
+    </div>
+  </div>
+
+  <button class="btn-wa" onclick="enviarWhatsApp()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.168 1.61 5.943L0 24l6.234-1.586A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.374l-.36-.214-3.7.942.987-3.596-.235-.37A9.818 9.818 0 1112 21.818z"/></svg>
+    Enviar registro por WhatsApp / Send via WhatsApp
+  </button>
+  <div class="aviso" id="plan-b" style="display:none;margin-top:.75rem">¿WhatsApp se abrió sin el mensaje, o el mensaje llegó cortado? Pulsa aquí, vuelve al chat y pega el texto (mantén pulsado → Pegar). / WhatsApp opened without the message, or it got cut? Tap here, go back to the chat and paste.
+    <button type="button" class="btn-sec btn-azul" onclick="copiarMensaje()">📋 Copiar mensaje / Copy message</button></div>
+</div><!-- /pantalla-huesped -->
+
+</div><!-- /wrap -->
+<div id="toast"></div>
+
+<script>
+const WA_NUM = '34685547660';
+const BASE_URL = 'https://clubdelmar.github.io/Registro/gongora4/';
+// Datos fijos del alojamiento. PENDIENTE: NRA y dirección (los da el propietario)
+const ALOJ = {nombre:'Góngora 4', nra:'', direccion:''};
+const MAX_VIAJEROS = 5;
+const params = new URLSearchParams(window.location.search);
+const modo = params.get('modo');
+
+// ══ NACIONALIDADES ══
+// ISO 3166-1 alfa-3 (lo exige SES) · nombre ES · nombre EN · gentilicio EN
+const PAISES=[["AFG","Afganistán","Afghanistan","Afghan"],["ALB","Albania","Albania","Albanian"],["DZA","Argelia","Algeria","Algerian"],["USA","Estados Unidos","United States","American"],["AND","Andorra","Andorra","Andorran"],["AGO","Angola","Angola","Angolan"],["ATG","Antigua y Barbuda","Antigua and Barbuda","Antiguan"],["ARG","Argentina","Argentina","Argentine"],["ARM","Armenia","Armenia","Armenian"],["AUS","Australia","Australia","Australian"],["AUT","Austria","Austria","Austrian"],["AZE","Azerbaiyán","Azerbaijan","Azerbaijani"],["BHS","Bahamas","Bahamas","Bahamian"],["BHR","Baréin","Bahrain","Bahraini"],["BGD","Bangladés","Bangladesh","Bangladeshi"],["BRB","Barbados","Barbados","Barbadian"],["BLR","Bielorrusia","Belarus","Belarusian"],["BEL","Bélgica","Belgium","Belgian"],["BLZ","Belice","Belize","Belizean"],["BEN","Benín","Benin","Beninese"],["BTN","Bután","Bhutan","Bhutanese"],["BOL","Bolivia","Bolivia","Bolivian"],["BIH","Bosnia y Herzegovina","Bosnia and Herzegovina","Bosnian"],["BWA","Botsuana","Botswana","Botswanan"],["BRA","Brasil","Brazil","Brazilian"],["BRN","Brunéi","Brunei","Bruneian"],["BGR","Bulgaria","Bulgaria","Bulgarian"],["BFA","Burkina Faso","Burkina Faso","Burkinabe"],["BDI","Burundi","Burundi","Burundian"],["KHM","Camboya","Cambodia","Cambodian"],["CMR","Camerún","Cameroon","Cameroonian"],["CAN","Canadá","Canada","Canadian"],["CPV","Cabo Verde","Cape Verde","Cape Verdean"],["CAF","República Centroafricana","Central African Republic","Central African"],["TCD","Chad","Chad","Chadian"],["CHL","Chile","Chile","Chilean"],["CHN","China","China","Chinese"],["COL","Colombia","Colombia","Colombian"],["COM","Comoras","Comoros","Comoran"],["COG","Congo","Congo (Republic)","Congolese (Rep. of the Congo)"],["COD","República Democrática del Congo","DR Congo","Congolese (DR Congo)"],["CRI","Costa Rica","Costa Rica","Costa Rican"],["HRV","Croacia","Croatia","Croatian"],["CUB","Cuba","Cuba","Cuban"],["CYP","Chipre","Cyprus","Cypriot"],["CZE","Chequia","Czechia","Czech"],["DNK","Dinamarca","Denmark","Danish"],["DJI","Yibuti","Djibouti","Djiboutian"],["DOM","República Dominicana","Dominican Republic","Dominican"],["NLD","Países Bajos","Netherlands","Dutch"],["TLS","Timor Oriental","East Timor","East Timorese"],["ECU","Ecuador","Ecuador","Ecuadorean"],["EGY","Egipto","Egypt","Egyptian"],["ARE","Emiratos Árabes Unidos","United Arab Emirates","Emirati"],["GNQ","Guinea Ecuatorial","Equatorial Guinea","Equatorial Guinean"],["ERI","Eritrea","Eritrea","Eritrean"],["EST","Estonia","Estonia","Estonian"],["ETH","Etiopía","Ethiopia","Ethiopian"],["FJI","Fiyi","Fiji","Fijian"],["FIN","Finlandia","Finland","Finnish"],["FRA","Francia","France","French"],["GAB","Gabón","Gabon","Gabonese"],["GMB","Gambia","Gambia","Gambian"],["GEO","Georgia","Georgia","Georgian"],["DEU","Alemania","Germany","German"],["GHA","Ghana","Ghana","Ghanaian"],["GRC","Grecia","Greece","Greek"],["GRD","Granada","Grenada","Grenadian"],["GTM","Guatemala","Guatemala","Guatemalan"],["GIN","Guinea","Guinea","Guinean"],["GNB","Guinea-Bisáu","Guinea-Bissau","Guinea-Bissauan"],["GUY","Guyana","Guyana","Guyanese"],["HTI","Haití","Haiti","Haitian"],["HND","Honduras","Honduras","Honduran"],["HUN","Hungría","Hungary","Hungarian"],["ISL","Islandia","Iceland","Icelandic"],["IND","India","India","Indian"],["IDN","Indonesia","Indonesia","Indonesian"],["IRN","Irán","Iran","Iranian"],["IRQ","Irak","Iraq","Iraqi"],["IRL","Irlanda","Ireland","Irish"],["ISR","Israel","Israel","Israeli"],["ITA","Italia","Italy","Italian"],["CIV","Costa de Marfil","Ivory Coast","Ivorian"],["JAM","Jamaica","Jamaica","Jamaican"],["JPN","Japón","Japan","Japanese"],["JOR","Jordania","Jordan","Jordanian"],["KAZ","Kazajistán","Kazakhstan","Kazakhstani"],["KEN","Kenia","Kenya","Kenyan"],["KIR","Kiribati","Kiribati","Kiribati"],["KWT","Kuwait","Kuwait","Kuwaiti"],["KGZ","Kirguistán","Kyrgyzstan","Kyrgyz"],["LAO","Laos","Laos","Laotian"],["LVA","Letonia","Latvia","Latvian"],["LBN","Líbano","Lebanon","Lebanese"],["LSO","Lesoto","Lesotho","Lesothan"],["LBR","Liberia","Liberia","Liberian"],["LBY","Libia","Libya","Libyan"],["LIE","Liechtenstein","Liechtenstein","Liechtensteiner"],["LTU","Lituania","Lithuania","Lithuanian"],["LUX","Luxemburgo","Luxembourg","Luxembourger"],["MKD","Macedonia del Norte","North Macedonia","Macedonian"],["MDG","Madagascar","Madagascar","Malagasy"],["MWI","Malaui","Malawi","Malawian"],["MYS","Malasia","Malaysia","Malaysian"],["MDV","Maldivas","Maldives","Maldivian"],["MLI","Malí","Mali","Malian"],["MLT","Malta","Malta","Maltese"],["MHL","Islas Marshall","Marshall Islands","Marshallese"],["MRT","Mauritania","Mauritania","Mauritanian"],["MUS","Mauricio","Mauritius","Mauritian"],["MEX","México","Mexico","Mexican"],["FSM","Micronesia","Micronesia","Micronesian"],["MDA","Moldavia","Moldova","Moldovan"],["MCO","Mónaco","Monaco","Monacan"],["MNG","Mongolia","Mongolia","Mongolian"],["MNE","Montenegro","Montenegro","Montenegrin"],["MAR","Marruecos","Morocco","Moroccan"],["MOZ","Mozambique","Mozambique","Mozambican"],["NAM","Namibia","Namibia","Namibian"],["NRU","Nauru","Nauru","Nauruan"],["NPL","Nepal","Nepal","Nepalese"],["NZL","Nueva Zelanda","New Zealand","New Zealander"],["NIC","Nicaragua","Nicaragua","Nicaraguan"],["NGA","Nigeria","Nigeria","Nigerian"],["NER","Níger","Niger","Nigerien"],["PRK","Corea del Norte","North Korea","North Korean"],["NOR","Noruega","Norway","Norwegian"],["OMN","Omán","Oman","Omani"],["PAK","Pakistán","Pakistan","Pakistani"],["PLW","Palaos","Palau","Palauan"],["PSE","Palestina","Palestine","Palestinian"],["PAN","Panamá","Panama","Panamanian"],["PNG","Papúa Nueva Guinea","Papua New Guinea","Papua New Guinean"],["PRY","Paraguay","Paraguay","Paraguayan"],["PER","Perú","Peru","Peruvian"],["PHL","Filipinas","Philippines","Philippine"],["POL","Polonia","Poland","Polish"],["PRT","Portugal","Portugal","Portuguese"],["QAT","Catar","Qatar","Qatari"],["ROU","Rumanía","Romania","Romanian"],["RUS","Rusia","Russia","Russian"],["RWA","Ruanda","Rwanda","Rwandan"],["LCA","Santa Lucía","Saint Lucia","Saint Lucian"],["SLV","El Salvador","El Salvador","Salvadorean"],["WSM","Samoa","Samoa","Samoan"],["SMR","San Marino","San Marino","San Marinese"],["STP","Santo Tomé y Príncipe","Sao Tome and Principe","Sao Tomean"],["SAU","Arabia Saudí","Saudi Arabia","Saudi Arabian"],["SEN","Senegal","Senegal","Senegalese"],["SRB","Serbia","Serbia","Serbian"],["SYC","Seychelles","Seychelles","Seychellois"],["SLE","Sierra Leona","Sierra Leone","Sierra Leonean"],["SGP","Singapur","Singapore","Singaporean"],["SVK","Eslovaquia","Slovakia","Slovak"],["SVN","Eslovenia","Slovenia","Slovenian"],["SLB","Islas Salomón","Solomon Islands","Solomon Islander"],["SOM","Somalia","Somalia","Somali"],["ZAF","Sudáfrica","South Africa","South African"],["KOR","Corea del Sur","South Korea","South Korean"],["SSD","Sudán del Sur","South Sudan","South Sudanese"],["ESP","España","Spain","Spanish"],["LKA","Sri Lanka","Sri Lanka","Sri Lankan"],["SDN","Sudán","Sudan","Sudanese"],["SUR","Surinam","Suriname","Surinamese"],["SWZ","Esuatini","Eswatini","Swazi"],["SWE","Suecia","Sweden","Swedish"],["CHE","Suiza","Switzerland","Swiss"],["SYR","Siria","Syria","Syrian"],["TWN","Taiwán","Taiwan","Taiwanese"],["TJK","Tayikistán","Tajikistan","Tajik"],["TZA","Tanzania","Tanzania","Tanzanian"],["THA","Tailandia","Thailand","Thai"],["TGO","Togo","Togo","Togolese"],["TON","Tonga","Tonga","Tongan"],["TTO","Trinidad y Tobago","Trinidad and Tobago","Trinidadian"],["TUN","Túnez","Tunisia","Tunisian"],["TUR","Turquía","Turkey","Turkish"],["TKM","Turkmenistán","Turkmenistan","Turkmen"],["TUV","Tuvalu","Tuvalu","Tuvaluan"],["UGA","Uganda","Uganda","Ugandan"],["UKR","Ucrania","Ukraine","Ukrainian"],["URY","Uruguay","Uruguay","Uruguayan"],["UZB","Uzbekistán","Uzbekistan","Uzbekistani"],["VUT","Vanuatu","Vanuatu","Vanuatuan"],["VEN","Venezuela","Venezuela","Venezuelan"],["VNM","Vietnam","Vietnam","Vietnamese"],["YEM","Yemen","Yemen","Yemeni"],["ZMB","Zambia","Zambia","Zambian"],["ZWE","Zimbabue","Zimbabwe","Zimbabwean"],["GBR","Reino Unido","United Kingdom","British"]];
+const NACIONALIDADES = PAISES.map(p=>p[3]).sort();
+const NOMBRES_PAIS = PAISES.map(nombrePais).sort((a,b)=>a.localeCompare(b,'es'));
+function nombrePais(p){ return p[1]===p[2] ? p[1] : p[1]+' / '+p[2]; }
+function norm(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+
+function filtrarNac(input, dropId, lista){
+  lista = lista || NACIONALIDADES;
+  const q = norm(input.value);
+  const drop = document.getElementById(dropId);
+  const filtradas = q.length === 0 ? lista : lista.filter(n => norm(n).includes(q));
+  if(filtradas.length === 0){ drop.classList.remove('open'); return; }
+  drop.innerHTML = filtradas.slice(0,30).map(n =>
+    '<div class="nac-item" onmousedown="selNac(\''+input.id+'\',\''+dropId+'\',\''+n+'\')">'+n+'</div>'
+  ).join('');
+  drop.classList.add('open');
+}
+function selNac(inputId, dropId, val){
+  document.getElementById(inputId).value = val;
+  cerrarDrop(dropId);
+}
+function cerrarDrop(dropId){
+  setTimeout(() => { const d = document.getElementById(dropId); if(d) d.classList.remove('open'); }, 150);
+}
+
+// ══ VIAJEROS 2..5 ══
+const PARENTESCOS = [['PM','Padre o madre / Parent'],['AB','Abuelo/a / Grandparent'],['TI','Tío/a / Uncle-Aunt'],['HR','Hermano/a / Sibling'],['TU','Tutor/a / Guardian'],['OT','Otro / Other']];
+const DOCS = '<option value="">—</option><option>DNI</option><option>NIE</option><option>Pasaporte / Passport</option><option>Permiso residencia / Residence permit</option><option>Otro / Other</option>';
+const SEXO_OPS = '<option value="">—</option><option value="H">Hombre / Male</option><option value="M">Mujer / Female</option><option value="O">Otro / Other</option>';
+function bloqueViajero(n){
+  const k='v'+n, f=(id,label,extra)=>'<div class="f"><label>'+label+'</label><input id="'+k+'_'+id+'"'+(extra||'')+'></div>';
+  const lista=(id,label,dl)=>'<div class="f"><label>'+label+'</label><div class="nac-wrap"><input type="text" id="'+k+'_'+id+'" placeholder="Escribe / Type..." autocomplete="off" oninput="filtrarNac(this,\''+k+'_'+id+'_drop\''+dl+')" onfocus="filtrarNac(this,\''+k+'_'+id+'_drop\''+dl+')" onblur="cerrarDrop(\''+k+'_'+id+'_drop\')"><div class="nac-drop" id="'+k+'_'+id+'_drop"></div></div></div>';
+  return '<div class="viajero-block" id="bloque_'+k+'" style="display:none"><div class="vj-title"><span class="vj-num">'+n+'</span> Viajero '+n+' / Guest '+n+'</div>'+
+    '<div class="g3">'+f('nombre','Nombre <span class="en">/ First name</span>')+f('ap1','Primer apellido <span class="en">/ Last name</span>')+f('ap2','Segundo apellido <span class="en">/ 2nd last name</span>')+'</div>'+
+    '<div class="g3">'+f('fnac','Fecha nacimiento <span class="en">/ Date of birth</span>',' type="date"')+
+      '<div class="f"><label>Sexo <span class="en">/ Sex</span></label><select id="'+k+'_sexo">'+SEXO_OPS+'</select></div>'+lista('nac','Nacionalidad <span class="en">/ Nationality</span>','')+'</div>'+
+    '<div class="f"><label>Si es menor de 18: el titular es su… <span class="en">/ If under 18: main guest is their…</span></label><select id="'+k+'_par"><option value="">—</option>'+PARENTESCOS.map(p=>'<option value="'+p[0]+'">'+p[1]+'</option>').join('')+'</select></div>'+
+    '<div class="aviso-bloq" style="margin-top:.4rem">Adultos (18+) / Adults (18+): documento y, si vive en otra dirección, su dirección. / ID document and, if different, home address.</div>'+
+    '<div class="g3"><div class="f"><label>Tipo documento <span class="en">/ Doc. type</span></label><select id="'+k+'_tdoc">'+DOCS+'</select></div>'+
+      f('ndoc','Nº documento <span class="en">/ Doc. number</span>')+f('soporte','Nº soporte <span class="en">/ Support no.</span> <span class="hint">Solo DNI/NIE · Only Spanish ID</span>')+'</div>'+
+    f('dir','Dirección habitual <span class="en">/ Home address</span> <span class="hint">(si es distinta / if different)</span>')+
+    '<div class="g3">'+f('cp','Código postal <span class="en">/ Postcode</span>')+f('municipio','Municipio <span class="en">/ City</span>')+lista('pais','País <span class="en">/ Country</span>',',NOMBRES_PAIS')+'</div>'+
+    f('contacto','Email / Teléfono <span class="en">/ Phone</span> <span class="hint">(opcional)</span>')+'</div>';
+}
+function mostrarSiguiente(){
+  for(let n=2;n<=MAX_VIAJEROS;n++){
+    const b=document.getElementById('bloque_v'+n);
+    if(b.style.display==='none'){ b.style.display='block'; if(n===MAX_VIAJEROS) document.getElementById('btn-add').style.display='none'; return; }
+  }
+}
+
+// ══ INIT ══
+(function(){
+  setVal('nom_aloj',ALOJ.nombre); setVal('nra',ALOJ.nra); setVal('dir_aloj',ALOJ.direccion);
+  let h=''; for(let n=2;n<=MAX_VIAJEROS;n++) h+=bloqueViajero(n);
+  document.getElementById('otros-viajeros').innerHTML=h;
+  if(modo === 'propietario'){
+    document.getElementById('pantalla-huesped').style.display = 'none';
+    document.getElementById('pantalla-propietario').style.display = 'block';
+    document.getElementById('modo-aviso').textContent = '🔑 Modo propietario / Host mode';
+    const hoy = new Date();
+    const man = new Date(); man.setDate(man.getDate()+1);
+    document.getElementById('gen_entrada').value = hoy.toISOString().slice(0,10);
+    document.getElementById('gen_salida').value = man.toISOString().slice(0,10);
+  } else {
+    if(params.get('entrada')) setVal('fecha_entrada', params.get('entrada'));
+    if(params.get('salida'))  setVal('fecha_salida',  params.get('salida'));
+    if(params.get('pago'))    setVal('metodo_pago',   decodeURIComponent(params.get('pago')));
+    document.getElementById('firma_fecha').value = new Date().toISOString().slice(0,10);
+  }
+})();
+
+function setVal(id, val){ const el = document.getElementById(id); if(el) el.value = val; }
+function v(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function fmtFecha(iso){ if(!iso||!iso.includes('-')) return iso||'—'; const [y,m,d] = iso.split('-'); return d+'/'+m+'/'+y; }
+
+// ══ GENERAR ENLACE ══
+function generarEnlace(){
+  const entrada = v('gen_entrada'), salida = v('gen_salida'), pago = v('gen_pago');
+  if(!entrada||!salida||!pago){ toast('⚠️ Rellena fechas y método de pago', 'r'); return; }
+  if(salida <= entrada){ toast('⚠️ La salida debe ser posterior a la entrada', 'r'); return; }
+  const enlace = BASE_URL+'?entrada='+entrada+'&salida='+salida+'&pago='+encodeURIComponent(pago);
+  document.getElementById('enlace-texto').textContent = enlace;
+  document.getElementById('enlace-resultado').style.display = 'block';
+  window._enlaceGenerado = enlace;
+  window._genEntrada = entrada; window._genSalida = salida;
+}
+function copiarEnlace(){
+  const enlace = window._enlaceGenerado; if(!enlace) return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(enlace).then(()=>toast('✅ Enlace copiado','v')).catch(()=>fallbackCopy(enlace));
+  } else fallbackCopy(enlace);
+}
+function abrirWAConEnlace(){
+  const enlace = window._enlaceGenerado; if(!enlace) return;
+  const msg = 'Hola, para completar el registro legal de viajeros de tu estancia en '+ALOJ.nombre+' (entrada '+fmtFecha(window._genEntrada)+', salida '+fmtFecha(window._genSalida)+') por favor rellena este formulario:\n\n'+enlace+'\n\nSolo tienes que rellenar tus datos y pulsar el botón verde. Gracias 🙏\n\nHi, to complete the legal guest registration for your stay at '+ALOJ.nombre+' (check-in '+fmtFecha(window._genEntrada)+', check-out '+fmtFecha(window._genSalida)+') please fill in this form:\n\n'+enlace+'\n\nJust fill in your details and tap the green button. Thank you 🙏';
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;top:-9999px;left:-9999px';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('✅ Enlace copiado','v');}catch(e){toast('Copia manualmente','r');}
+  document.body.removeChild(ta);
+}
+
+// ══ CARGAR JSON PEGADO ══
+function comprobarAloj(data){
+  if(!Array.isArray(data.viajeros)){ toast('⚠️ Este registro no es de Góngora 4 (¿es de Club Del Mar?)','r'); return false; }
+  window._jsonCargado = data; mostrarVisor(data); return true;
+}
+function cargarJSONTexto(){
+  const texto = document.getElementById("json-paste").value.trim();
+  if(!texto){ toast("⚠️ Pega el JSON primero","r"); return; }
+  const inicio = texto.indexOf("{");
+  const fin = texto.lastIndexOf("}");
+  if(inicio === -1 || fin === -1){ toast("⚠️ No se encontró JSON válido","r"); return; }
+  try{
+    const data = JSON.parse(texto.slice(inicio, fin+1));
+    if(comprobarAloj(data)) toast("✅ Datos cargados correctamente","v");
+  } catch(e){ toast("⚠️ JSON inválido — revisa el texto pegado","r"); }
+}
+
+function cargarFicheroJSON(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(comprobarAloj(data)) toast('✅ Fichero cargado correctamente','v');
+    } catch(err){ toast('⚠️ Fichero JSON inválido','r'); }
+  };
+  reader.readAsText(file);
+}
+
+function nombreFichero(data, ext){
+  const v1 = (data.viajeros||[])[0] || {}, a = data.alojamiento || {};
+  const apellido = (v1.apellido_1||"desconocido").replace(/\s+/g,"_").toLowerCase();
+  const nombre   = (v1.nombre||"guest").replace(/\s+/g,"_").toLowerCase();
+  const entrada  = (a.fecha_entrada||"sin-fecha").replace(/-/g,"");
+  return apellido + "_" + nombre + "_" + entrada + "." + ext;
+}
+function descargar(filename, texto, tipo){
+  const url = URL.createObjectURL(new Blob([texto], {type:tipo}));
+  const a2  = document.createElement("a");
+  a2.href = url; a2.download = filename;
+  document.body.appendChild(a2); a2.click();
+  document.body.removeChild(a2);
+  URL.revokeObjectURL(url);
+  toast("✅ Descargado: " + filename, "v");
+}
+function descargarJSON(){
+  const data = window._jsonCargado;
+  if(!data){ toast("⚠️ No hay datos cargados","r"); return; }
+  descargar(nombreFichero(data,"json"), JSON.stringify(data, null, 2), "application/json");
+}
+
+// ══ EXPORTAR A SES.HOSPEDAJES ══
+// Formato: "Alta masiva de comunicaciones" v1.1.0 (MIR, 2024), parte de viajeros, XML.
+const SES_COD = '';            // código de establecimiento SES (10 caracteres); vacío = se escribe al exportar
+const HORA_ENTRADA = '17:00:00', HORA_SALIDA = '12:00:00';
+const DOC_SES = {'DNI':'NIF','NIE':'NIE','Pasaporte / Passport':'PAS','Permiso residencia / Residence permit':'OTRO','Otro / Other':'OTRO'};
+// parentesco del menor respecto al titular (el manual pide el del adulto; el ejemplo oficial lo pone en el menor: se envían ambos)
+const PAR_INVERSO = {PM:'HJ',AB:'NI',TI:'SB',HR:'HR',TU:'OT',OT:'OT'};
+function iso3(t){
+  const q = norm(t); if(!q) return '';
+  const p = PAISES.find(p => p[0].toLowerCase()===q || [p[1],p[2],p[3],nombrePais(p)].some(x => norm(x)===q));
+  return p ? p[0] : '';
+}
+function pagoSES(t){
+  const q = norm(t);
+  return q.startsWith('tarjeta')?'TARJT':q.startsWith('transferencia')?'TRANS':q.startsWith('efectivo')?'EFECT':q.startsWith('plataforma')?'PLATF':'OTRO';
+}
+function edad(fnac, ref){
+  if(!fnac||!ref) return 99;
+  const [y,m,d] = fnac.split('-').map(Number), [ry,rm,rd] = ref.split('-').map(Number);
+  return ry - y - ((rm<m || (rm===m && rd<d)) ? 1 : 0);
+}
+function escXml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esMenor(p, entrada){ return edad(p.fecha_nacimiento, entrada) < 18; }
+// el viajero sin dirección propia usa la del titular (igual que el menor en Club Del Mar)
+function usaDirTitular(p, i){ return i>0 && !p.direccion; }
+
+function panelSES(d, esc){
+  const vs = d.viajeros||[], entrada = (d.alojamiento||{}).fecha_entrada;
+  const inp = (id,label,val,ph) => '<div class="f"><label>'+label+'</label><input id="ses_'+id+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'"></div>';
+  const sel = (id,label,ops,val) => '<div class="f"><label>'+label+'</label><select id="ses_'+id+'"><option value="">—</option>'+ops.map(o=>'<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+'>'+o[0]+' · '+o[1]+'</option>').join('')+'</select></div>';
+  const SEXOS = [['H','Hombre'],['M','Mujer'],['O','Otro']];
+  let h = '<div class="seccion"><div class="sec-head naranja"><span class="num">E</span> Exportar a SES.HOSPEDAJES</div><div class="sec-body">';
+  h += '<div class="aviso">Revisa y completa estos datos: son los que irán en el fichero. Países y nacionalidades van en código ISO de 3 letras (ESP, GBR, FRA…). Código INE: búscalo en ine.es → «Relación de municipios y sus códigos» (5 cifras: provincia + municipio, sin el dígito de control).</div>';
+  h += inp('cod','Código de establecimiento SES (no es el VT-…) <span class="req">*</span>',SES_COD,'0000000000');
+  vs.forEach((p,i) => {
+    const k = 'p'+i, menor = esMenor(p, entrada);
+    h += '<div class="vj-title" style="margin-top:.6rem">'+(i===0?'Viajero 1 — Titular':'Viajero '+(i+1)+(menor?' (menor)':''))+(usaDirTitular(p,i)?' · dirección y contacto: los del titular':'')+'</div>';
+    if(!usaDirTitular(p,i)) h += inp(k+'_dir','Dirección',p.direccion) +
+      '<div class="g3">'+inp(k+'_cp','Código postal',p.cp)+inp(k+'_muni','Municipio',p.municipio)+inp(k+'_pais','País (ISO alfa-3)',iso3(p.pais),'ESP')+'</div>'+
+      inp(k+'_ine','Código INE del municipio — solo si reside en España (5 cifras)','', '03031');
+    h += '<div class="g2">'+inp(k+'_nac','Nacionalidad (ISO alfa-3)',iso3(p.nacionalidad),'GBR')+sel(k+'_sexo','Sexo',SEXOS,p.sexo)+'</div>';
+    if(i>0 && menor) h += sel(k+'_par','El titular es, respecto a este menor… <span class="req">*</span>',PARENTESCOS,p.parentesco);
+  });
+  h += '<div id="ses-errores" class="aviso" style="display:none;background:#FEF2F2;border-color:#FECACA;color:#991B1B"></div>';
+  h += '<button class="btn-sec" style="background:#92400E;color:#fff" onclick="exportarSES()">📤 Descargar XML para SES / Download SES file</button>';
+  return h + '</div></div>';
+}
+
+function exportarSES(){
+  const d = window._jsonCargado;
+  if(!d){ toast('⚠️ No hay datos cargados','r'); return; }
+  const a = d.alojamiento||{}, vs = d.viajeros||[], v1 = vs[0]||{}, dec = d.declaracion||{};
+  const g = id => v('ses_'+id);
+  const entrada = a.fecha_entrada, salida = a.fecha_salida;
+  const err = [];
+  const cod = g('cod');
+  if(!cod || cod.length > 10) err.push('Código de establecimiento SES (obligatorio, máx. 10 caracteres)');
+  if(!entrada || !salida) err.push('Fechas de entrada y salida');
+
+  const dir = k => ({direccion:g(k+'_dir'), cp:g(k+'_cp'), muni:g(k+'_muni'), pais:g(k+'_pais').toUpperCase(), ine:g(k+'_ine')});
+  const per = vs.map((p,i) => {
+    const k = 'p'+i, propia = !usaDirTitular(p,i), c = p.contacto||'', esMail = c.includes('@');
+    const z = {t:'Viajero '+(i+1), p, ...dir(propia ? k : 'p0'), propia, nac:g(k+'_nac'), sexo:g(k+'_sexo'), menor:esMenor(p,entrada)};
+    if(i===0 || !c) Object.assign(z, {tel:v1.movil, tel2:v1.fijo, correo:v1.email});   // sin contacto propio: el del titular
+    else Object.assign(z, {tel:esMail?'':c, correo:esMail?c:''});
+    if(i>0 && z.menor) z.parMenor = g(k+'_par');
+    return z;
+  });
+  const parTit = (per.find(z => z.parMenor) || {}).parMenor || '';   // shortcut: el titular lleva el parentesco del primer menor; si hay varios con distinto parentesco, el SES solo ve uno en el titular
+  per.forEach((x,i) => {
+    const p = x.p;
+    x.doc = DOC_SES[p.tipo_documento] || '';
+    x.par = i===0 ? parTit : (x.menor ? PAR_INVERSO[x.parMenor]||'' : '');
+    const f = [];
+    if(!p.nombre) f.push('nombre');
+    if(!p.apellido_1) f.push('primer apellido');
+    if(!p.fecha_nacimiento) f.push('fecha de nacimiento');
+    if(!x.menor && (!x.doc || !p.num_documento)) f.push('tipo y nº de documento');
+    if((x.doc==='NIF'||x.doc==='NIE') && !p.num_soporte) f.push('nº de soporte');
+    if(x.doc==='NIF' && !p.apellido_2) f.push('segundo apellido (obligatorio con DNI)');
+    if(i>0 && x.menor && !x.parMenor) f.push('parentesco del titular con el menor');
+    if(x.propia){   // si usa la del titular, ya se comprueba en el titular
+      if(!x.direccion) f.push('dirección');
+      if(!x.cp) f.push('código postal');
+      if(!/^[A-Z]{3}$/.test(x.pais)) f.push('país (3 letras)');
+      else if(x.pais==='ESP' && !/^\d{5}$/.test(x.ine)) f.push('código INE del municipio (5 cifras)');
+      else if(x.pais!=='ESP' && !x.muni) f.push('municipio');
+    }
+    if(x.nac && !/^[A-Za-z]{3}$/.test(x.nac)) f.push('nacionalidad (3 letras)');
+    if(!x.tel && !x.tel2 && !x.correo) f.push('teléfono o email');
+    if(f.length) err.push(x.t + ': ' + f.join(', '));
+  });
+
+  const box = document.getElementById('ses-errores');
+  if(err.length){
+    box.innerHTML = '<strong>Falta o es incorrecto:</strong><br>' + err.map(escXml).join('<br>');
+    box.style.display = 'block';
+    toast('⚠️ Faltan datos para SES','r');
+    return;
+  }
+  box.style.display = 'none';
+
+  const x = (tag,val) => val ? '<'+tag+'>'+escXml(val)+'</'+tag+'>' : '';
+  const ref = (norm(v1.apellido_1).replace(/[^a-z0-9]/g,'').toUpperCase() || 'HUESPED') + '-' + entrada.replace(/-/g,'');
+  const fechaContrato = dec.fecha || ((d.meta||{}).generado||'').slice(0,10) || new Date().toISOString().slice(0,10);
+  const personas = per.map(z => '<persona>' + x('rol','VI') + x('nombre',z.p.nombre) + x('apellido1',z.p.apellido_1) + x('apellido2',z.p.apellido_2) +
+    x('tipoDocumento',z.doc) + x('numeroDocumento',z.doc ? z.p.num_documento : '') + x('soporteDocumento',(z.doc==='NIF'||z.doc==='NIE') ? z.p.num_soporte : '') +
+    x('fechaNacimiento',z.p.fecha_nacimiento) + x('nacionalidad',z.nac.toUpperCase()) + x('sexo',z.sexo) +
+    '<direccion>' + x('direccion',z.direccion) + (z.pais==='ESP' ? x('codigoMunicipio',z.ine) : x('nombreMunicipio',z.muni)) + x('codigoPostal',z.cp) + x('pais',z.pais) + '</direccion>' +
+    x('telefono',z.tel) + x('telefono2',z.tel2) + x('correo',z.correo) + x('parentesco',z.par) + '</persona>').join('\n      ');
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<alt:peticion xmlns:alt="http://www.neg.hospedajes.mir.es/altaParteHospedaje">\n  <solicitud>\n    ' +
+    x('codigoEstablecimiento',cod) + '\n    <comunicacion>\n      <contrato>' + x('referencia',ref) + x('fechaContrato',fechaContrato) +
+    x('fechaEntrada',entrada+'T'+HORA_ENTRADA) + x('fechaSalida',salida+'T'+HORA_SALIDA) + x('numPersonas',String(per.length)) +
+    '<pago>' + x('tipoPago',pagoSES(a.metodo_pago)) + '</pago></contrato>\n      ' + personas + '\n    </comunicacion>\n  </solicitud>\n</alt:peticion>\n';
+  descargar(nombreFichero(d,'xml'), xml, 'application/xml');
+}
+
+function mostrarVisor(d){
+  const a=d.alojamiento||{},vs=d.viajeros||[],dec=d.declaracion||{};
+  function fila(label,val){ return val?'<div class="f"><label>'+label+'</label><input readonly tabindex="-1" value="'+esc(val)+'"></div>':''; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function ff(iso){ return iso&&iso.includes('-')?fmtFecha(iso):iso||''; }
+
+  let html='<div class="seccion"><div class="sec-head azul"><span class="num">A</span> Alojamiento / Accommodation</div><div class="sec-body">';
+  html+='<div class="g2">'+fila('Método de pago / Payment',a.metodo_pago)+fila('NRA',a.nra)+'</div>';
+  html+='<div class="g2">'+fila('Entrada / Check-in',ff(a.fecha_entrada))+fila('Salida / Check-out',ff(a.fecha_salida))+'</div>';
+  html+='</div></div>';
+
+  vs.forEach((p,i)=>{
+    const menor=esMenor(p,a.fecha_entrada);
+    html+='<div class="seccion"><div class="sec-head '+(menor?'gris':'verde')+'"><span class="num">'+(i+1)+'</span> '+(i===0?'Viajero 1 — Titular / Main guest':'Viajero '+(i+1)+(menor?' — Menor / Minor':''))+'</div><div class="sec-body">';
+    html+='<div class="g3">'+fila('Nombre / Name',p.nombre)+fila('Apellido 1 / Last name',p.apellido_1)+fila('Apellido 2 / 2nd last name',p.apellido_2)+'</div>';
+    html+='<div class="g3">'+fila('F. nac. / DOB',ff(p.fecha_nacimiento))+fila('Sexo / Sex',p.sexo)+fila('Nacionalidad / Nationality',p.nacionalidad)+'</div>';
+    html+='<div class="g3">'+fila('Tipo doc. / Doc. type',p.tipo_documento)+fila('Nº documento / Doc. no.',p.num_documento)+fila('Nº soporte / Support no.',p.num_soporte)+'</div>';
+    html+=fila('El titular es su… / Main guest is their…',(PARENTESCOS.find(x=>x[0]===p.parentesco)||[0,p.parentesco])[1]);
+    html+=fila('Dirección / Address',p.direccion);
+    html+='<div class="g3">'+fila('CP / Postcode',p.cp)+fila('Municipio / City',p.municipio)+fila('País / Country',p.pais)+'</div>';
+    html+='<div class="g3">'+fila('Móvil / Mobile',p.movil)+fila('Email',p.email)+fila('Fijo / Landline',p.fijo)+'</div>';
+    html+=fila('Contacto / Contact',p.contacto);
+    html+='</div></div>';
+  });
+
+  html+='<div class="seccion"><div class="sec-head azul"><span class="num">D</span> Declaración / Declaration</div><div class="sec-body">';
+  html+='<div class="g2">'+fila('Lugar / Place',dec.lugar)+fila('Fecha / Date',ff(dec.fecha))+'</div>';
+  html+=fila('Declarante / Declarant',dec.declarante);
+  html+='<div style="margin-top:.5rem;font-size:.73rem;color:'+(dec.aceptado?'#065F46':'#DC2626')+';font-weight:600">'+(dec.aceptado?'✅ Declaración aceptada / Declaration accepted':'⚠️ NO aceptada / NOT accepted')+'</div>';
+  html+='</div></div>';
+
+  html+=panelSES(d,esc);
+
+  const visorEl=document.getElementById('visor-formulario');
+  visorEl.innerHTML='<div class="visor-banner on">✅ Datos del huésped cargados ('+vs.length+' viajeros) — Solo lectura / Read only</div>'+html;
+  visorEl.style.display='block';
+  visorEl.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function limpiarVisor(){
+  document.getElementById('visor-formulario').style.display='none';
+  document.getElementById('visor-formulario').innerHTML='';
+  document.getElementById('json-paste').value='';
+  document.getElementById('enlace-resultado').style.display='none';
+  window._enlaceGenerado=null;
+  toast('Limpiado / Cleared','v');
+}
+
+// ══ ENVIAR POR WHATSAPP (huésped) ══
+function falta(id,msg){ toast('⚠️ '+msg,'r'); const el=document.getElementById(id); if(el) el.focus(); return true; }
+function enviarWhatsApp(){
+  const reqAloj=['metodo_pago','fecha_entrada','fecha_salida'];
+  if(reqAloj.find(id=>!v(id))){toast('⚠️ Faltan datos del alojamiento / Missing accommodation data','r');return;}
+  const reqTit=['t_nombre','t_ap1','t_fnac','t_sexo','t_nac','t_tdoc','t_ndoc','t_dir','t_cp','t_municipio','t_pais','t_movil','t_email','firma_lugar','firma_nombre'];
+  const vaciTit=reqTit.find(id=>!v(id));
+  if(vaciTit){ falta(vaciTit,'Rellena todos los campos obligatorios / Fill all required fields'); return; }
+  // SES solo exige nº de soporte con DNI o NIE
+  if(['DNI','NIE'].includes(v('t_tdoc')) && !v('t_soporte')){ falta('t_soporte','Falta el nº de soporte del DNI/NIE / Missing ID support number'); return; }
+
+  const entrada=v('fecha_entrada');
+  const viajeros=[{nombre:v('t_nombre'),apellido_1:v('t_ap1'),apellido_2:v('t_ap2'),fecha_nacimiento:v('t_fnac'),sexo:v('t_sexo'),nacionalidad:v('t_nac'),tipo_documento:v('t_tdoc'),num_documento:v('t_ndoc'),num_soporte:v('t_soporte'),direccion:v('t_dir'),cp:v('t_cp'),municipio:v('t_municipio'),pais:v('t_pais'),movil:v('t_movil'),email:v('t_email'),fijo:v('t_fijo')}];
+  if(esMenor(viajeros[0],entrada)){ falta('t_fnac','El titular debe ser mayor de edad / Main guest must be 18+'); return; }
+  for(let n=2;n<=MAX_VIAJEROS;n++){
+    const k='v'+n, g=id=>v(k+'_'+id);
+    if(!g('nombre')) continue;
+    const p={nombre:g('nombre'),apellido_1:g('ap1'),apellido_2:g('ap2'),fecha_nacimiento:g('fnac'),sexo:g('sexo'),nacionalidad:g('nac'),parentesco:g('par'),tipo_documento:g('tdoc'),num_documento:g('ndoc'),num_soporte:g('soporte'),direccion:g('dir'),cp:g('cp'),municipio:g('municipio'),pais:g('pais'),contacto:g('contacto')};
+    const vj='Viajero '+n+' / Guest '+n+': ';
+    if(!p.apellido_1){ falta(k+'_ap1',vj+'falta apellido / missing last name'); return; }
+    if(!p.fecha_nacimiento){ falta(k+'_fnac',vj+'falta fecha de nacimiento / missing date of birth'); return; }
+    if(esMenor(p,entrada)){
+      if(!p.parentesco){ falta(k+'_par',vj+'indica el parentesco / select relationship'); return; }
+    } else {
+      p.parentesco='';
+      if(!p.tipo_documento||!p.num_documento){ falta(k+'_tdoc',vj+'falta el documento / missing ID document'); return; }
+      if(['DNI','NIE'].includes(p.tipo_documento) && !p.num_soporte){ falta(k+'_soporte',vj+'falta el nº de soporte / missing support number'); return; }
+    }
+    viajeros.push(p);
+  }
+  if(!document.getElementById('acepto').checked){toast('⚠️ Debes aceptar la declaración / Please accept the declaration','r');return;}
+
+  const data={
+    alojamiento:{nombre:ALOJ.nombre,nra:ALOJ.nra,direccion:ALOJ.direccion,metodo_pago:v('metodo_pago'),fecha_entrada:entrada,fecha_salida:v('fecha_salida')},
+    viajeros,
+    declaracion:{lugar:v('firma_lugar'),fecha:v('firma_fecha'),declarante:v('firma_nombre'),aceptado:document.getElementById('acepto').checked},
+    meta:{generado:new Date().toISOString(),version:'2.0'}
+  };
+  // sin campos vacíos: el mensaje de WhatsApp queda más corto
+  const jsonStr=JSON.stringify(data,(k,x)=>x===''?undefined:x);
+  const msg='📋 REGISTRO VIAJEROS — '+ALOJ.nombre+'\nEntrada: '+fmtFecha(entrada)+' · Salida: '+fmtFecha(v('fecha_salida'))+'\nTitular: '+v('t_nombre')+' '+v('t_ap1')+' · '+viajeros.length+' viajeros\n\nJSON:\n'+jsonStr;
+  window._msgWA=msg;
+  document.getElementById('plan-b').style.display='block';
+  window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg),'_blank');
+  toast('✅ Abriendo WhatsApp…','v');
+}
+// plan B: si WhatsApp abre el chat vacío o el texto llega cortado, el huésped copia y pega
+function copiarMensaje(){
+  const m=window._msgWA; if(!m) return;
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(()=>toast('✅ Copiado / Copied','v')).catch(()=>fallbackCopy(m));
+  else fallbackCopy(m);
+}
+
+// ══ TOAST ══
+function toast(msg,tipo){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='on'+(tipo?' '+tipo:'');
+  clearTimeout(t._t);t._t=setTimeout(()=>{t.className='';},2800);
+}
+</script>
+</body>
+</html>
