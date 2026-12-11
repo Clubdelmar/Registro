@@ -3,7 +3,10 @@
 ## Qué es
 Formulario web de registro legal de viajeros (RD 933/2021, SES.HOSPEDAJES) para **un único alojamiento**:
 Club Del Mar · NRA `VT-447908-A` · Avd. Benidorm, 18 (Comunitat Valenciana).
-Publicado en GitHub Pages: https://clubdelmar.github.io/Registro
+Publicado en GitHub Pages, una carpeta por alojamiento (dos apps separadas, sin ámbitos solapados):
+- Club Del Mar: `clubdelmar/` → https://clubdelmar.github.io/Registro/clubdelmar/
+- Góngora 4: `gongora4/` → https://clubdelmar.github.io/Registro/gongora4/
+- `index.html` de la raíz solo redirige a `clubdelmar/` conservando `?…`, para que los enlaces antiguos de huéspedes sigan valiendo. No tiene manifest: no es instalable. No poner lógica ahí.
 
 ## Sobre el propietario
 - **No programa.** Explicar en español llano, sin jerga; Claude hace los cambios.
@@ -18,8 +21,8 @@ Publicado en GitHub Pages: https://clubdelmar.github.io/Registro
 Usuarios: huésped y propietario, en **móvil y ordenador por igual**. Idiomas: **español + inglés** (todas las etiquetas bilingües; no añadir más idiomas).
 
 ## Arquitectura (no cambiar)
-- **Toda la lógica en `index.html`** (HTML + CSS + JS en línea). Sin backend, sin base de datos, sin build, sin librerías ni CDN externos.
-- App instalable (PWA): `manifest.webmanifest` + `icons/`. Se abre en `?modo=propietario`. Sin service worker a propósito: así cada cambio publicado llega sin cachés viejas. Si se cambia el icono, regenerar los tres PNG (192, 512 y 180 para iPhone).
+- **Toda la lógica en `<carpeta>/index.html`** (HTML + CSS + JS en línea). Sin backend, sin base de datos, sin build, sin librerías ni CDN externos.
+- App instalable (PWA): `<carpeta>/manifest.webmanifest` + `<carpeta>/icons/`, con `scope` `./` (su propia carpeta). Se abre en `?modo=propietario`. Sin service worker a propósito: así cada cambio publicado llega sin cachés viejas. Si se cambia el icono, regenerar los tres PNG (192, 512 y 180 para iPhone).
 - Constantes al inicio del `<script>`: `WA_NUM`, `BASE_URL`.
 - El JSON que viaja por WhatsApp tiene la forma `{alojamiento, viajero_1, viajero_2, menor, declaracion, meta}` (`meta.version`, actual `1.2`, que añade `viajero_2.parentesco`; la `1.0` usaba `provincia_pais` en vez de `pais`/`cp`/`sexo`). Si cambia un campo, cambiar a la vez `enviarWhatsApp()` (genera) y `mostrarVisor()` (lee), y subir `meta.version`; el visor debe seguir leyendo JSON antiguos.
 
@@ -34,7 +37,7 @@ Usuarios: huésped y propietario, en **móvil y ordenador por igual**. Idiomas: 
 - Trabajar en rama, commit y push a esa rama. **No** fusionar ni hacer push a `main` (main = web publicada) salvo que el propietario lo pida. No abrir PR salvo petición.
 
 ## Antes de dar un cambio por terminado
-Probar con Playwright (Chromium ya instalado) sobre `index.html` local:
+Probar con Playwright (Chromium ya instalado) sobre el `index.html` local de la carpeta tocada (para manifest/redirección: servir `/home/user` con `python3 -m http.server` y abrir `/Registro/…`):
 1. La página carga sin errores en consola, en modo huésped y en `?modo=propietario`.
 2. Vista móvil (≈390 px de ancho) y escritorio se ven bien.
 3. Ida y vuelta: rellenar como huésped con datos falsos → capturar el JSON del mensaje → pegarlo en el visor → no se pierde ningún dato. También el enlace generado rellena fechas y pago.
@@ -52,7 +55,7 @@ Probar con Playwright (Chromium ya instalado) sobre `index.html` local:
 - No verificado: que el portal acepte el fichero; la primera vez, subir uno de prueba y revisar los errores que marque.
 
 ## Segundo alojamiento: Góngora 4 (`gongora4/`)
-- Copia independiente en `gongora4/index.html` (+ su `manifest.webmanifest`, con sus propios iconos en `gongora4/icons/`). URL: https://clubdelmar.github.io/Registro/gongora4/ . Club Del Mar no se toca.
+- Copia independiente en `gongora4/index.html` (+ su `manifest.webmanifest`, con sus propios iconos en `gongora4/icons/`). URL: https://clubdelmar.github.io/Registro/gongora4/ . Club Del Mar (`clubdelmar/`) no se toca.
 - Hasta 5 personas (`MAX_VIAJEROS`), adultos o niños; el titular debe ser mayor de edad. Datos fijos en la constante `ALOJ` (NRA `VT-469729-A`, Calle Góngora, 4). Icono propio verde «Gon» en `gongora4/icons/`.
 - JSON propio `{alojamiento, viajeros:[…], declaracion, meta}` con `meta.version` `2.0`; sin campos vacíos para acortar el mensaje. El visor rechaza JSON de Club Del Mar.
 - Menores de 18: parentesco obligatorio. Documento desde 14 años. Menores de 14: solo nombre, apellido, fecha de nacimiento y parentesco. Viajero sin dirección o contacto propio → usa los del titular. El titular lleva el parentesco del primer menor.
