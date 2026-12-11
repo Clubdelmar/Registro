@@ -218,6 +218,7 @@ header p{font-size:.68rem;color:#93C5FD;margin-top:.25rem;line-height:1.4}
       <!-- VIAJERO 2 -->
       <div class="viajero-block" id="bloque_v2">
         <div class="vj-title"><span class="vj-num">2</span> Viajero 2 <span class="hint">(si aplica / if applicable)</span></div>
+        <div class="aviso-bloq">Si rellenas el nombre: documento obligatorio desde 14 años. / If you fill in the name: ID document required from age 14.</div>
         <div class="g3">
           <div class="f"><label>Nombre <span class="en">/ First name</span></label><input id="v2_nombre"></div>
           <div class="f"><label>Primer apellido <span class="en">/ Last name</span></label><input id="v2_ap1"></div>
@@ -246,7 +247,8 @@ header p{font-size:.68rem;color:#93C5FD;margin-top:.25rem;line-height:1.4}
           <div class="f"><label>Municipio <span class="en">/ City</span></label><input id="v2_municipio"></div>
           <div class="f"><label>País <span class="en">/ Country</span></label><div class="nac-wrap"><input type="text" id="v2_pais" placeholder="Escribe / Type..." autocomplete="off" oninput="filtrarNac(this,'v2_pais_drop',NOMBRES_PAIS)" onfocus="filtrarNac(this,'v2_pais_drop',NOMBRES_PAIS)" onblur="cerrarDrop('v2_pais_drop')"><div class="nac-drop" id="v2_pais_drop"></div></div></div>
         </div>
-        <div class="f"><label>Email / Teléfono <span class="en">/ Phone</span></label><input id="v2_contacto"></div>
+        <div class="f"><label>Email / Teléfono <span class="en">/ Phone</span> <span class="hint">(obligatorio si es mayor de 18 / required if 18+)</span></label><input id="v2_contacto"></div>
+        <div class="f"><label>Si es menor de 18: el titular es su… <span class="en">/ If under 18: main guest is their…</span></label><select id="v2_par"><option value="">—</option><option value="PM">Padre o madre / Parent</option><option value="AB">Abuelo/a / Grandparent</option><option value="TI">Tío/a / Uncle-Aunt</option><option value="HR">Hermano/a / Sibling</option><option value="TU">Tutor/a / Guardian</option><option value="OT">Otro / Other</option></select></div>
       </div>
     </div>
   </div>
@@ -476,7 +478,7 @@ function panelSES(d, esc){
   h += bloque('v1','Viajero 1 — Titular', v1, v1);
   if(v2.nombre) h += bloque('v2','Viajero 2', v2, v2.direccion ? v2 : v1);
   if(m.nombre) h += bloque('m','Menor (dirección y contacto: los del titular)', m, null);
-  if(hayMenores(d)) h += sel('par','El titular es, respecto al menor… <span class="req">*</span>',PARENTESCOS,m.parentesco);
+  if(hayMenores(d)) h += sel('par','El titular es, respecto al menor… <span class="req">*</span>',PARENTESCOS,m.parentesco||v2.parentesco);
   h += '<div id="ses-errores" class="aviso" style="display:none;background:#FEF2F2;border-color:#FECACA;color:#991B1B"></div>';
   h += '<button class="btn-sec" style="background:#92400E;color:#fff" onclick="exportarSES()">📤 Descargar XML para SES / Download SES file</button>';
   return h + '</div></div>';
@@ -497,7 +499,7 @@ function exportarSES(){
   const per = [{t:'Viajero 1', p:v1, ...dir('v1'), nac:g('v1_nac'), sexo:g('v1_sexo'), tel:v1.movil, tel2:v1.fijo, correo:v1.email}];
   if(v2.nombre){
     const c = v2.contacto||'', esMail = c.includes('@');
-    per.push({t:'Viajero 2', p:v2, ...dir('v2'), nac:g('v2_nac'), sexo:g('v2_sexo'), tel:esMail?'':c, correo:esMail?c:''});
+    per.push({t:'Viajero 2', p:v2, ...dir('v2'), nac:g('v2_nac'), sexo:g('v2_sexo'), ...(c ? {tel:esMail?'':c, correo:esMail?c:''} : {tel:v1.movil, tel2:v1.fijo, correo:v1.email})});   // sin contacto: el del titular
   }
   if(m.nombre) per.push({t:'Menor', p:{nombre:m.nombre, apellido_1:m.apellidos, fecha_nacimiento:m.fecha_nacimiento}, ...dir('v1'), nac:g('m_nac'), sexo:g('m_sexo'), tel:v1.movil, tel2:v1.fijo, correo:v1.email});
 
@@ -506,7 +508,7 @@ function exportarSES(){
   per.forEach((x,i) => {
     const p = x.p, menor = edad(p.fecha_nacimiento, entrada) < 18;   // parentesco: menor de edad (manual SES)
     x.doc = DOC_SES[p.tipo_documento] || '';
-    if(par) x.par = i===0 ? par : (menor ? PAR_INVERSO[par] : '');
+    if(par) x.par = i===0 ? par : (menor ? PAR_INVERSO[(x.t==='Viajero 2' && p.parentesco) || par] : '');
     const f = [];
     if(!p.nombre) f.push('nombre');
     if(!p.apellido_1) f.push('primer apellido');
@@ -579,6 +581,7 @@ function mostrarVisor(d){
     html+=fila('Dirección / Address',v2.direccion);
     html+='<div class="g3">'+fila('CP / Postcode',v2.cp)+fila('Municipio / City',v2.municipio)+fila('País / Country',v2.pais||v2.provincia_pais)+'</div>';
     html+=fila('Contacto / Contact',v2.contacto);
+    html+=fila('El titular es su… / Main guest is their…',(PARENTESCOS.find(x=>x[0]===v2.parentesco)||[0,v2.parentesco])[1]);
     html+='</div></div>';
   }
 
@@ -622,15 +625,27 @@ function enviarWhatsApp(){
   if(vaciTit){toast('⚠️ Rellena todos los campos obligatorios / Fill all required fields','r');document.getElementById(vaciTit).focus();return;}
   // SES solo exige nº de soporte con DNI o NIE
   if(['DNI','NIE'].includes(v('t_tdoc')) && !v('t_soporte')){toast('⚠️ Falta el nº de soporte del DNI/NIE / Missing ID support number','r');document.getElementById('t_soporte').focus();return;}
+  if(v('v2_nombre')){
+    const ed2=edad(v('v2_fnac'),v('fecha_entrada')), f2=(id,m)=>{toast('⚠️ Viajero 2 / Guest 2: '+m,'r');document.getElementById(id).focus();};
+    if(!v('v2_ap1')) return f2('v2_ap1','falta apellido / missing last name');
+    if(!v('v2_fnac')) return f2('v2_fnac','falta fecha de nacimiento / missing date of birth');
+    if(ed2>=14 && (!v('v2_tdoc')||!v('v2_ndoc'))) return f2('v2_tdoc','falta el documento / missing ID document');
+    if(ed2>=14 && ['DNI','NIE'].includes(v('v2_tdoc')) && !v('v2_soporte')) return f2('v2_soporte','falta el nº de soporte / missing support number');
+    if(v('v2_tdoc')==='DNI' && !v('v2_ap2')) return f2('v2_ap2','con DNI falta el segundo apellido / 2nd last name required with DNI');
+    if(ed2<18 && !v('v2_par')) return f2('v2_par','indica el parentesco / select relationship');
+    if(ed2>=18 && !v('v2_contacto')) return f2('v2_contacto','falta email o teléfono / missing email or phone');
+  }
+  // SES: con DNI el segundo apellido es obligatorio
+  if(v('t_tdoc')==='DNI' && !v('t_ap2')){toast('⚠️ Con DNI falta el segundo apellido / 2nd last name required with DNI','r');document.getElementById('t_ap2').focus();return;}
   if(!document.getElementById('acepto').checked){toast('⚠️ Debes aceptar la declaración / Please accept the declaration','r');return;}
 
   const data={
     alojamiento:{nombre:'Club Del Mar',nra:'VT-447908-A',direccion:'Avd. Benidorm, 18',metodo_pago:v('metodo_pago'),fecha_entrada:v('fecha_entrada'),fecha_salida:v('fecha_salida')},
     viajero_1:{nombre:v('t_nombre'),apellido_1:v('t_ap1'),apellido_2:v('t_ap2'),fecha_nacimiento:v('t_fnac'),nacionalidad:v('t_nac'),tipo_documento:v('t_tdoc'),num_documento:v('t_ndoc'),num_soporte:v('t_soporte'),sexo:v('t_sexo'),direccion:v('t_dir'),cp:v('t_cp'),municipio:v('t_municipio'),pais:v('t_pais'),movil:v('t_movil'),email:v('t_email'),fijo:v('t_fijo')},
-    viajero_2:{nombre:v('v2_nombre'),apellido_1:v('v2_ap1'),apellido_2:v('v2_ap2'),fecha_nacimiento:v('v2_fnac'),nacionalidad:v('v2_nac'),tipo_documento:v('v2_tdoc'),num_documento:v('v2_ndoc'),num_soporte:v('v2_soporte'),sexo:v('v2_sexo'),direccion:v('v2_dir'),cp:v('v2_cp'),municipio:v('v2_municipio'),pais:v('v2_pais'),contacto:v('v2_contacto')},
+    viajero_2:{nombre:v('v2_nombre'),apellido_1:v('v2_ap1'),apellido_2:v('v2_ap2'),fecha_nacimiento:v('v2_fnac'),nacionalidad:v('v2_nac'),tipo_documento:v('v2_tdoc'),num_documento:v('v2_ndoc'),num_soporte:v('v2_soporte'),sexo:v('v2_sexo'),direccion:v('v2_dir'),cp:v('v2_cp'),municipio:v('v2_municipio'),pais:v('v2_pais'),contacto:v('v2_contacto'),parentesco:v('v2_par')},
     menor:{nombre:v('m1_nom'),apellidos:v('m1_ap'),fecha_nacimiento:v('m1_fnac'),parentesco:v('m1_par')},
     declaracion:{lugar:v('firma_lugar'),fecha:v('firma_fecha'),declarante:v('firma_nombre'),aceptado:document.getElementById('acepto').checked},
-    meta:{generado:new Date().toISOString(),version:'1.1'}
+    meta:{generado:new Date().toISOString(),version:'1.2'}
   };
 
   const jsonStr=JSON.stringify(data);

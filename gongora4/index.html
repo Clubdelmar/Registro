@@ -599,6 +599,7 @@ function enviarWhatsApp(){
 
   const entrada=v('fecha_entrada');
   const viajeros=[{nombre:v('t_nombre'),apellido_1:v('t_ap1'),apellido_2:v('t_ap2'),fecha_nacimiento:v('t_fnac'),sexo:v('t_sexo'),nacionalidad:v('t_nac'),tipo_documento:v('t_tdoc'),num_documento:v('t_ndoc'),num_soporte:v('t_soporte'),direccion:v('t_dir'),cp:v('t_cp'),municipio:v('t_municipio'),pais:v('t_pais'),movil:v('t_movil'),email:v('t_email'),fijo:v('t_fijo')}];
+  if(v('t_tdoc')==='DNI' && !v('t_ap2')){ falta('t_ap2','Con DNI falta el segundo apellido / 2nd last name required with DNI'); return; }
   if(esMenor(viajeros[0],entrada)){ falta('t_fnac','El titular debe ser mayor de edad / Main guest must be 18+'); return; }
   for(let n=2;n<=MAX_VIAJEROS;n++){
     const k='v'+n, g=id=>v(k+'_'+id);
@@ -612,6 +613,7 @@ function enviarWhatsApp(){
     if(pideDoc(p,entrada)){
       if(!p.tipo_documento||!p.num_documento){ falta(k+'_tdoc',vj+'falta el documento / missing ID document'); return; }
       if(['DNI','NIE'].includes(p.tipo_documento) && !p.num_soporte){ falta(k+'_soporte',vj+'falta el nº de soporte / missing support number'); return; }
+      if(p.tipo_documento==='DNI' && !p.apellido_2){ falta(k+'_ap2',vj+'con DNI falta el segundo apellido / 2nd last name required with DNI'); return; }
     }
     viajeros.push(p);
   }

@@ -21,7 +21,7 @@ Usuarios: huésped y propietario, en **móvil y ordenador por igual**. Idiomas: 
 - **Toda la lógica en `index.html`** (HTML + CSS + JS en línea). Sin backend, sin base de datos, sin build, sin librerías ni CDN externos.
 - App instalable (PWA): `manifest.webmanifest` + `icons/`. Se abre en `?modo=propietario`. Sin service worker a propósito: así cada cambio publicado llega sin cachés viejas. Si se cambia el icono, regenerar los tres PNG (192, 512 y 180 para iPhone).
 - Constantes al inicio del `<script>`: `WA_NUM`, `BASE_URL`.
-- El JSON que viaja por WhatsApp tiene la forma `{alojamiento, viajero_1, viajero_2, menor, declaracion, meta}` (`meta.version`, actual `1.1`; la `1.0` usaba `provincia_pais` en vez de `pais`/`cp`/`sexo`). Si cambia un campo, cambiar a la vez `enviarWhatsApp()` (genera) y `mostrarVisor()` (lee), y subir `meta.version`; el visor debe seguir leyendo JSON antiguos.
+- El JSON que viaja por WhatsApp tiene la forma `{alojamiento, viajero_1, viajero_2, menor, declaracion, meta}` (`meta.version`, actual `1.2`, que añade `viajero_2.parentesco`; la `1.0` usaba `provincia_pais` en vez de `pais`/`cp`/`sexo`). Si cambia un campo, cambiar a la vez `enviarWhatsApp()` (genera) y `mostrarVisor()` (lee), y subir `meta.version`; el visor debe seguir leyendo JSON antiguos.
 
 ## Privacidad (regla dura)
 - Los datos de huéspedes (documento, fechas de nacimiento, teléfono, email) **solo** viajan por WhatsApp/JSON.
