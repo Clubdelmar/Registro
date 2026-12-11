@@ -12,14 +12,15 @@ Publicado en GitHub Pages: https://clubdelmar.github.io/Registro
 ## Flujo de uso
 1. **Propietario** abre `?modo=propietario`, pone fechas y método de pago → genera un enlace y lo envía al huésped por WhatsApp.
 2. **Huésped** abre el enlace (fechas y pago vienen en la URL: `?entrada=&salida=&pago=`), rellena y pulsa enviar → se abre WhatsApp hacia `WA_NUM` con un resumen + el JSON.
-3. **Propietario** pega el JSON (o carga el fichero) en el visor de `?modo=propietario`, lo revisa, lo descarga y lo pasa **a mano** a SES.HOSPEDAJES.
+3. **Propietario** pega el JSON (o carga el fichero) en el visor de `?modo=propietario`, lo revisa y, en la sección **E · Exportar a SES**, completa lo que falte y descarga el XML.
+4. Sube ese XML en el portal SES.HOSPEDAJES → «Alta masiva de comunicaciones» (tipo: partes de viajeros).
 
 Usuarios: huésped y propietario, en **móvil y ordenador por igual**. Idiomas: **español + inglés** (todas las etiquetas bilingües; no añadir más idiomas).
 
 ## Arquitectura (no cambiar)
 - **Un único archivo `index.html`** (HTML + CSS + JS en línea). Sin backend, sin base de datos, sin build, sin librerías ni CDN externos.
 - Constantes al inicio del `<script>`: `WA_NUM`, `BASE_URL`.
-- El JSON que viaja por WhatsApp tiene la forma `{alojamiento, viajero_1, viajero_2, menor, declaracion, meta}` (`meta.version`). Si cambia un campo, cambiar a la vez `enviarWhatsApp()` (genera) y `mostrarVisor()` (lee), y subir `meta.version`; el visor debe seguir leyendo JSON antiguos.
+- El JSON que viaja por WhatsApp tiene la forma `{alojamiento, viajero_1, viajero_2, menor, declaracion, meta}` (`meta.version`, actual `1.1`; la `1.0` usaba `provincia_pais` en vez de `pais`/`cp`/`sexo`). Si cambia un campo, cambiar a la vez `enviarWhatsApp()` (genera) y `mostrarVisor()` (lee), y subir `meta.version`; el visor debe seguir leyendo JSON antiguos.
 
 ## Privacidad (regla dura)
 - Los datos de huéspedes (documento, fechas de nacimiento, teléfono, email) **solo** viajan por WhatsApp/JSON.
@@ -38,5 +39,9 @@ Probar con Playwright (Chromium ya instalado) sobre `index.html` local:
 3. Ida y vuelta: rellenar como huésped con datos falsos → capturar el JSON del mensaje → pegarlo en el visor → no se pierde ningún dato. También el enlace generado rellena fechas y pago.
 4. Revisar el texto del mensaje de WhatsApp que se genera (interceptar `window.open`, no abrir WhatsApp).
 
-## Pendientes
-- **Exportar para SES.HOSPEDAJES**: generar un fichero en el formato de carga del Ministerio del Interior a partir del JSON. Antes de implementarlo, verificar el formato oficial vigente (no suponerlo).
+## Exportación SES.HOSPEDAJES
+- Formato: XML de «Alta masiva de comunicaciones» v1.1.0 (Ministerio del Interior, 2024), parte de viajeros, namespace `http://www.neg.hospedajes.mir.es/altaParteHospedaje`. El orden de las etiquetas sigue la plantilla oficial: no cambiarlo.
+- Constantes: `SES_COD` (código de establecimiento SES, aún vacío → se escribe al exportar), `HORA_ENTRADA` 17:00, `HORA_SALIDA` 12:00.
+- Decisiones tomadas: referencia = APELLIDO-AAAAMMDD de entrada; fecha de contrato = fecha de la declaración; todas las personas con rol `VI`; el menor usa la dirección y contacto del titular; el parentesco se envía en el titular (p. ej. `PM`) y el inverso en el menor (`HJ`), porque el manual y el ejemplo oficial se contradicen; «Permiso de residencia» → `OTRO`.
+- Países y nacionalidades: tabla `PAISES` (ISO 3166-1 alfa-3, validada con la lista ISO). El código INE del municipio (residentes en España) se escribe a mano al exportar.
+- No verificado: que el portal acepte el fichero; la primera vez, subir uno de prueba y revisar los errores que marque.

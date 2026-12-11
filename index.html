@@ -58,6 +58,7 @@ header p{font-size:.68rem;color:#93C5FD;margin-top:.25rem;line-height:1.4}
 table.tm{width:100%;border-collapse:collapse;font-size:.76rem;min-width:320px}
 .tm th{background:var(--azul-claro);color:var(--azul);font-weight:700;padding:.42rem .5rem;text-align:left;border:1px solid var(--azul-brd);font-size:.63rem;line-height:1.3}
 .tm td{border:1px solid var(--gris-brd);padding:.2rem .3rem}
+.tm select{font-family:inherit;font-size:.72rem;padding:.35rem .2rem;border:none;width:100%;background:transparent;color:var(--negro)}
 .tm input{font-family:inherit;font-size:.78rem;padding:.35rem .4rem;border:none;width:100%;outline:none;background:transparent;color:var(--negro)}
 .tm input:focus{background:var(--azul-claro);border-radius:3px}
 .declaracion{background:#F0FDF4;border:1.5px solid #6EE7B7;border-radius:var(--radio);padding:.85rem .9rem;margin-bottom:.75rem}
@@ -186,8 +187,9 @@ table.tm{width:100%;border-collapse:collapse;font-size:.76rem;min-width:320px}
           <div class="f"><label>Primer apellido <span class="en">/ Last name</span> <span class="req">*</span></label><input id="t_ap1" autocomplete="family-name"></div>
           <div class="f"><label>Segundo apellido <span class="en">/ 2nd last name</span> <span class="hint">(España/Spain)</span></label><input id="t_ap2"></div>
         </div>
-        <div class="g2">
+        <div class="g3">
           <div class="f"><label>Fecha nacimiento <span class="en">/ Date of birth</span> <span class="req">*</span></label><input type="date" id="t_fnac"></div>
+          <div class="f"><label>Sexo <span class="en">/ Sex</span> <span class="req">*</span></label><select id="t_sexo"><option value="">—</option><option value="H">Hombre / Male</option><option value="M">Mujer / Female</option><option value="O">Otro / Other</option></select></div>
           <div class="f"><label>Nacionalidad <span class="en">/ Nationality</span> <span class="req">*</span></label>
             <div class="nac-wrap">
               <input type="text" id="t_nac" placeholder="Escribe / Type..." autocomplete="off" oninput="filtrarNac(this,'t_nac_drop')" onfocus="filtrarNac(this,'t_nac_drop')" onblur="cerrarDrop('t_nac_drop')">
@@ -204,11 +206,12 @@ table.tm{width:100%;border-collapse:collapse;font-size:.76rem;min-width:320px}
         </div>
         <div class="f"><label>Dirección habitual <span class="en">/ Home address</span> <span class="req">*</span></label><input id="t_dir" placeholder="Calle/Street, número/number..."></div>
         <div class="g3">
-          <div class="f"><label>Municipio <span class="en">/ City</span></label><input id="t_municipio"></div>
-          <div class="f"><label>Provincia / País <span class="en">/ Country</span> <span class="req">*</span></label><input id="t_pais" placeholder="España / Spain…"></div>
-          <div class="f"><label>Teléfono móvil <span class="en">/ Mobile phone</span> <span class="req">*</span></label><input type="tel" id="t_movil" placeholder="+34 600 000 000"></div>
+          <div class="f"><label>Código postal <span class="en">/ Postcode</span> <span class="req">*</span></label><input id="t_cp" autocomplete="postal-code"></div>
+          <div class="f"><label>Municipio <span class="en">/ City</span> <span class="req">*</span></label><input id="t_municipio"></div>
+          <div class="f"><label>País <span class="en">/ Country</span> <span class="req">*</span></label><div class="nac-wrap"><input type="text" id="t_pais" placeholder="Escribe / Type..." autocomplete="off" oninput="filtrarNac(this,'t_pais_drop',NOMBRES_PAIS)" onfocus="filtrarNac(this,'t_pais_drop',NOMBRES_PAIS)" onblur="cerrarDrop('t_pais_drop')"><div class="nac-drop" id="t_pais_drop"></div></div></div>
         </div>
-        <div class="g2">
+        <div class="g3">
+          <div class="f"><label>Teléfono móvil <span class="en">/ Mobile phone</span> <span class="req">*</span></label><input type="tel" id="t_movil" placeholder="+34 600 000 000"></div>
           <div class="f"><label>Email <span class="req">*</span></label><input type="email" id="t_email" placeholder="correo@ejemplo.com"></div>
           <div class="f"><label>Teléfono fijo <span class="en">/ Landline</span> <span class="hint">(opcional)</span></label><input type="tel" id="t_fijo"></div>
         </div>
@@ -222,8 +225,9 @@ table.tm{width:100%;border-collapse:collapse;font-size:.76rem;min-width:320px}
           <div class="f"><label>Primer apellido <span class="en">/ Last name</span></label><input id="v2_ap1"></div>
           <div class="f"><label>Segundo apellido <span class="en">/ 2nd last name</span></label><input id="v2_ap2"></div>
         </div>
-        <div class="g2">
+        <div class="g3">
           <div class="f"><label>Fecha nacimiento <span class="en">/ Date of birth</span></label><input type="date" id="v2_fnac"></div>
+          <div class="f"><label>Sexo <span class="en">/ Sex</span></label><select id="v2_sexo"><option value="">—</option><option value="H">Hombre / Male</option><option value="M">Mujer / Female</option><option value="O">Otro / Other</option></select></div>
           <div class="f"><label>Nacionalidad <span class="en">/ Nationality</span></label>
             <div class="nac-wrap">
               <input type="text" id="v2_nac" placeholder="Escribe / Type..." autocomplete="off" oninput="filtrarNac(this,'v2_nac_drop')" onfocus="filtrarNac(this,'v2_nac_drop')" onblur="cerrarDrop('v2_nac_drop')">
@@ -240,10 +244,11 @@ table.tm{width:100%;border-collapse:collapse;font-size:.76rem;min-width:320px}
         </div>
         <div class="f"><label>Dirección habitual <span class="en">/ Home address</span></label><input id="v2_dir"></div>
         <div class="g3">
+          <div class="f"><label>Código postal <span class="en">/ Postcode</span></label><input id="v2_cp"></div>
           <div class="f"><label>Municipio <span class="en">/ City</span></label><input id="v2_municipio"></div>
-          <div class="f"><label>Provincia / País <span class="en">/ Country</span></label><input id="v2_pais"></div>
-          <div class="f"><label>Email / Teléfono <span class="en">/ Phone</span></label><input id="v2_contacto"></div>
+          <div class="f"><label>País <span class="en">/ Country</span></label><div class="nac-wrap"><input type="text" id="v2_pais" placeholder="Escribe / Type..." autocomplete="off" oninput="filtrarNac(this,'v2_pais_drop',NOMBRES_PAIS)" onfocus="filtrarNac(this,'v2_pais_drop',NOMBRES_PAIS)" onblur="cerrarDrop('v2_pais_drop')"><div class="nac-drop" id="v2_pais_drop"></div></div></div>
         </div>
+        <div class="f"><label>Email / Teléfono <span class="en">/ Phone</span></label><input id="v2_contacto"></div>
       </div>
     </div>
   </div>
@@ -256,12 +261,13 @@ table.tm{width:100%;border-collapse:collapse;font-size:.76rem;min-width:320px}
       <div class="tm-wrap">
         <table class="tm">
           <thead><tr>
-            <th>Nombre completo / Full name</th>
+            <th>Nombre / First name</th>
+            <th>Apellidos / Last names</th>
             <th style="width:130px">F. nacimiento / Date of birth</th>
-            <th style="width:130px">Parentesco / Relationship</th>
+            <th style="width:130px">El titular es su… / Main guest is their…</th>
           </tr></thead>
           <tbody>
-            <tr><td><input id="m1_nom" placeholder="Nombre / Name"></td><td><input type="date" id="m1_fnac"></td><td><input id="m1_par" placeholder="Hijo/a / Child…"></td></tr>
+            <tr><td><input id="m1_nom" placeholder="Nombre / Name"></td><td><input id="m1_ap" placeholder="Apellidos / Last names"></td><td><input type="date" id="m1_fnac"></td><td><select id="m1_par"><option value="">—</option><option value="PM">Padre o madre / Parent</option><option value="AB">Abuelo/a / Grandparent</option><option value="TI">Tío/a / Uncle-Aunt</option><option value="HR">Hermano/a / Sibling</option><option value="TU">Tutor/a / Guardian</option><option value="OT">Otro / Other</option></select></td></tr>
           </tbody>
         </table>
       </div>
@@ -304,12 +310,18 @@ const params = new URLSearchParams(window.location.search);
 const modo = params.get('modo');
 
 // ══ NACIONALIDADES ══
-const NACIONALIDADES = ["Afghan","Albanian","Algerian","American","Andorran","Angolan","Antiguan","Argentine","Armenian","Australian","Austrian","Azerbaijani","Bahamian","Bahraini","Bangladeshi","Barbadian","Belarusian","Belgian","Belizean","Beninese","Bhutanese","Bolivian","Bosnian","Botswanan","Brazilian","Bruneian","Bulgarian","Burkinabe","Burundian","Cambodian","Cameroonian","Canadian","Cape Verdean","Central African","Chadian","Chilean","Chinese","Colombian","Comoran","Congolese","Costa Rican","Croatian","Cuban","Cypriot","Czech","Danish","Djiboutian","Dominican","Dutch","East Timorese","Ecuadorean","Egyptian","Emirati","Equatorial Guinean","Eritrean","Estonian","Ethiopian","Fijian","Finnish","French","Gabonese","Gambian","Georgian","German","Ghanaian","Greek","Grenadian","Guatemalan","Guinean","Guinea-Bissauan","Guyanese","Haitian","Honduran","Hungarian","Icelandic","Indian","Indonesian","Iranian","Iraqi","Irish","Israeli","Italian","Ivorian","Jamaican","Japanese","Jordanian","Kazakhstani","Kenyan","Kiribati","Kuwaiti","Kyrgyz","Laotian","Latvian","Lebanese","Lesothan","Liberian","Libyan","Liechtensteiner","Lithuanian","Luxembourger","Macedonian","Malagasy","Malawian","Malaysian","Maldivian","Malian","Maltese","Marshallese","Mauritanian","Mauritian","Mexican","Micronesian","Moldovan","Monacan","Mongolian","Montenegrin","Moroccan","Mozambican","Namibian","Nauruan","Nepalese","New Zealander","Nicaraguan","Nigerian","Nigerien","North Korean","Norwegian","Omani","Pakistani","Palauan","Palestinian","Panamanian","Papua New Guinean","Paraguayan","Peruvian","Philippine","Polish","Portuguese","Qatari","Romanian","Russian","Rwandan","Saint Lucian","Salvadorean","Samoan","San Marinese","Sao Tomean","Saudi Arabian","Senegalese","Serbian","Seychellois","Sierra Leonean","Singaporean","Slovak","Slovenian","Solomon Islander","Somali","South African","South Korean","South Sudanese","Spanish","Sri Lankan","Sudanese","Surinamese","Swazi","Swedish","Swiss","Syrian","Taiwanese","Tajik","Tanzanian","Thai","Togolese","Tongan","Trinidadian","Tunisian","Turkish","Turkmen","Tuvaluan","Ugandan","Ukrainian","Uruguayan","Uzbekistani","Vanuatuan","Venezuelan","Vietnamese","Yemeni","Zambian","Zimbabwean"];
+// ISO 3166-1 alfa-3 (lo exige SES) · nombre ES · nombre EN · gentilicio EN
+const PAISES=[["AFG","Afganistán","Afghanistan","Afghan"],["ALB","Albania","Albania","Albanian"],["DZA","Argelia","Algeria","Algerian"],["USA","Estados Unidos","United States","American"],["AND","Andorra","Andorra","Andorran"],["AGO","Angola","Angola","Angolan"],["ATG","Antigua y Barbuda","Antigua and Barbuda","Antiguan"],["ARG","Argentina","Argentina","Argentine"],["ARM","Armenia","Armenia","Armenian"],["AUS","Australia","Australia","Australian"],["AUT","Austria","Austria","Austrian"],["AZE","Azerbaiyán","Azerbaijan","Azerbaijani"],["BHS","Bahamas","Bahamas","Bahamian"],["BHR","Baréin","Bahrain","Bahraini"],["BGD","Bangladés","Bangladesh","Bangladeshi"],["BRB","Barbados","Barbados","Barbadian"],["BLR","Bielorrusia","Belarus","Belarusian"],["BEL","Bélgica","Belgium","Belgian"],["BLZ","Belice","Belize","Belizean"],["BEN","Benín","Benin","Beninese"],["BTN","Bután","Bhutan","Bhutanese"],["BOL","Bolivia","Bolivia","Bolivian"],["BIH","Bosnia y Herzegovina","Bosnia and Herzegovina","Bosnian"],["BWA","Botsuana","Botswana","Botswanan"],["BRA","Brasil","Brazil","Brazilian"],["BRN","Brunéi","Brunei","Bruneian"],["BGR","Bulgaria","Bulgaria","Bulgarian"],["BFA","Burkina Faso","Burkina Faso","Burkinabe"],["BDI","Burundi","Burundi","Burundian"],["KHM","Camboya","Cambodia","Cambodian"],["CMR","Camerún","Cameroon","Cameroonian"],["CAN","Canadá","Canada","Canadian"],["CPV","Cabo Verde","Cape Verde","Cape Verdean"],["CAF","República Centroafricana","Central African Republic","Central African"],["TCD","Chad","Chad","Chadian"],["CHL","Chile","Chile","Chilean"],["CHN","China","China","Chinese"],["COL","Colombia","Colombia","Colombian"],["COM","Comoras","Comoros","Comoran"],["COG","Congo","Congo (Republic)","Congolese (Rep. of the Congo)"],["COD","República Democrática del Congo","DR Congo","Congolese (DR Congo)"],["CRI","Costa Rica","Costa Rica","Costa Rican"],["HRV","Croacia","Croatia","Croatian"],["CUB","Cuba","Cuba","Cuban"],["CYP","Chipre","Cyprus","Cypriot"],["CZE","Chequia","Czechia","Czech"],["DNK","Dinamarca","Denmark","Danish"],["DJI","Yibuti","Djibouti","Djiboutian"],["DOM","República Dominicana","Dominican Republic","Dominican"],["NLD","Países Bajos","Netherlands","Dutch"],["TLS","Timor Oriental","East Timor","East Timorese"],["ECU","Ecuador","Ecuador","Ecuadorean"],["EGY","Egipto","Egypt","Egyptian"],["ARE","Emiratos Árabes Unidos","United Arab Emirates","Emirati"],["GNQ","Guinea Ecuatorial","Equatorial Guinea","Equatorial Guinean"],["ERI","Eritrea","Eritrea","Eritrean"],["EST","Estonia","Estonia","Estonian"],["ETH","Etiopía","Ethiopia","Ethiopian"],["FJI","Fiyi","Fiji","Fijian"],["FIN","Finlandia","Finland","Finnish"],["FRA","Francia","France","French"],["GAB","Gabón","Gabon","Gabonese"],["GMB","Gambia","Gambia","Gambian"],["GEO","Georgia","Georgia","Georgian"],["DEU","Alemania","Germany","German"],["GHA","Ghana","Ghana","Ghanaian"],["GRC","Grecia","Greece","Greek"],["GRD","Granada","Grenada","Grenadian"],["GTM","Guatemala","Guatemala","Guatemalan"],["GIN","Guinea","Guinea","Guinean"],["GNB","Guinea-Bisáu","Guinea-Bissau","Guinea-Bissauan"],["GUY","Guyana","Guyana","Guyanese"],["HTI","Haití","Haiti","Haitian"],["HND","Honduras","Honduras","Honduran"],["HUN","Hungría","Hungary","Hungarian"],["ISL","Islandia","Iceland","Icelandic"],["IND","India","India","Indian"],["IDN","Indonesia","Indonesia","Indonesian"],["IRN","Irán","Iran","Iranian"],["IRQ","Irak","Iraq","Iraqi"],["IRL","Irlanda","Ireland","Irish"],["ISR","Israel","Israel","Israeli"],["ITA","Italia","Italy","Italian"],["CIV","Costa de Marfil","Ivory Coast","Ivorian"],["JAM","Jamaica","Jamaica","Jamaican"],["JPN","Japón","Japan","Japanese"],["JOR","Jordania","Jordan","Jordanian"],["KAZ","Kazajistán","Kazakhstan","Kazakhstani"],["KEN","Kenia","Kenya","Kenyan"],["KIR","Kiribati","Kiribati","Kiribati"],["KWT","Kuwait","Kuwait","Kuwaiti"],["KGZ","Kirguistán","Kyrgyzstan","Kyrgyz"],["LAO","Laos","Laos","Laotian"],["LVA","Letonia","Latvia","Latvian"],["LBN","Líbano","Lebanon","Lebanese"],["LSO","Lesoto","Lesotho","Lesothan"],["LBR","Liberia","Liberia","Liberian"],["LBY","Libia","Libya","Libyan"],["LIE","Liechtenstein","Liechtenstein","Liechtensteiner"],["LTU","Lituania","Lithuania","Lithuanian"],["LUX","Luxemburgo","Luxembourg","Luxembourger"],["MKD","Macedonia del Norte","North Macedonia","Macedonian"],["MDG","Madagascar","Madagascar","Malagasy"],["MWI","Malaui","Malawi","Malawian"],["MYS","Malasia","Malaysia","Malaysian"],["MDV","Maldivas","Maldives","Maldivian"],["MLI","Malí","Mali","Malian"],["MLT","Malta","Malta","Maltese"],["MHL","Islas Marshall","Marshall Islands","Marshallese"],["MRT","Mauritania","Mauritania","Mauritanian"],["MUS","Mauricio","Mauritius","Mauritian"],["MEX","México","Mexico","Mexican"],["FSM","Micronesia","Micronesia","Micronesian"],["MDA","Moldavia","Moldova","Moldovan"],["MCO","Mónaco","Monaco","Monacan"],["MNG","Mongolia","Mongolia","Mongolian"],["MNE","Montenegro","Montenegro","Montenegrin"],["MAR","Marruecos","Morocco","Moroccan"],["MOZ","Mozambique","Mozambique","Mozambican"],["NAM","Namibia","Namibia","Namibian"],["NRU","Nauru","Nauru","Nauruan"],["NPL","Nepal","Nepal","Nepalese"],["NZL","Nueva Zelanda","New Zealand","New Zealander"],["NIC","Nicaragua","Nicaragua","Nicaraguan"],["NGA","Nigeria","Nigeria","Nigerian"],["NER","Níger","Niger","Nigerien"],["PRK","Corea del Norte","North Korea","North Korean"],["NOR","Noruega","Norway","Norwegian"],["OMN","Omán","Oman","Omani"],["PAK","Pakistán","Pakistan","Pakistani"],["PLW","Palaos","Palau","Palauan"],["PSE","Palestina","Palestine","Palestinian"],["PAN","Panamá","Panama","Panamanian"],["PNG","Papúa Nueva Guinea","Papua New Guinea","Papua New Guinean"],["PRY","Paraguay","Paraguay","Paraguayan"],["PER","Perú","Peru","Peruvian"],["PHL","Filipinas","Philippines","Philippine"],["POL","Polonia","Poland","Polish"],["PRT","Portugal","Portugal","Portuguese"],["QAT","Catar","Qatar","Qatari"],["ROU","Rumanía","Romania","Romanian"],["RUS","Rusia","Russia","Russian"],["RWA","Ruanda","Rwanda","Rwandan"],["LCA","Santa Lucía","Saint Lucia","Saint Lucian"],["SLV","El Salvador","El Salvador","Salvadorean"],["WSM","Samoa","Samoa","Samoan"],["SMR","San Marino","San Marino","San Marinese"],["STP","Santo Tomé y Príncipe","Sao Tome and Principe","Sao Tomean"],["SAU","Arabia Saudí","Saudi Arabia","Saudi Arabian"],["SEN","Senegal","Senegal","Senegalese"],["SRB","Serbia","Serbia","Serbian"],["SYC","Seychelles","Seychelles","Seychellois"],["SLE","Sierra Leona","Sierra Leone","Sierra Leonean"],["SGP","Singapur","Singapore","Singaporean"],["SVK","Eslovaquia","Slovakia","Slovak"],["SVN","Eslovenia","Slovenia","Slovenian"],["SLB","Islas Salomón","Solomon Islands","Solomon Islander"],["SOM","Somalia","Somalia","Somali"],["ZAF","Sudáfrica","South Africa","South African"],["KOR","Corea del Sur","South Korea","South Korean"],["SSD","Sudán del Sur","South Sudan","South Sudanese"],["ESP","España","Spain","Spanish"],["LKA","Sri Lanka","Sri Lanka","Sri Lankan"],["SDN","Sudán","Sudan","Sudanese"],["SUR","Surinam","Suriname","Surinamese"],["SWZ","Esuatini","Eswatini","Swazi"],["SWE","Suecia","Sweden","Swedish"],["CHE","Suiza","Switzerland","Swiss"],["SYR","Siria","Syria","Syrian"],["TWN","Taiwán","Taiwan","Taiwanese"],["TJK","Tayikistán","Tajikistan","Tajik"],["TZA","Tanzania","Tanzania","Tanzanian"],["THA","Tailandia","Thailand","Thai"],["TGO","Togo","Togo","Togolese"],["TON","Tonga","Tonga","Tongan"],["TTO","Trinidad y Tobago","Trinidad and Tobago","Trinidadian"],["TUN","Túnez","Tunisia","Tunisian"],["TUR","Turquía","Turkey","Turkish"],["TKM","Turkmenistán","Turkmenistan","Turkmen"],["TUV","Tuvalu","Tuvalu","Tuvaluan"],["UGA","Uganda","Uganda","Ugandan"],["UKR","Ucrania","Ukraine","Ukrainian"],["URY","Uruguay","Uruguay","Uruguayan"],["UZB","Uzbekistán","Uzbekistan","Uzbekistani"],["VUT","Vanuatu","Vanuatu","Vanuatuan"],["VEN","Venezuela","Venezuela","Venezuelan"],["VNM","Vietnam","Vietnam","Vietnamese"],["YEM","Yemen","Yemen","Yemeni"],["ZMB","Zambia","Zambia","Zambian"],["ZWE","Zimbabue","Zimbabwe","Zimbabwean"],["GBR","Reino Unido","United Kingdom","British"]];
+const NACIONALIDADES = PAISES.map(p=>p[3]).sort();
+const NOMBRES_PAIS = PAISES.map(nombrePais).sort((a,b)=>a.localeCompare(b,'es'));
+function nombrePais(p){ return p[1]===p[2] ? p[1] : p[1]+' / '+p[2]; }
+function norm(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
 
-function filtrarNac(input, dropId){
-  const q = input.value.trim().toLowerCase();
+function filtrarNac(input, dropId, lista){
+  lista = lista || NACIONALIDADES;
+  const q = norm(input.value);
   const drop = document.getElementById(dropId);
-  const filtradas = q.length === 0 ? NACIONALIDADES : NACIONALIDADES.filter(n => n.toLowerCase().startsWith(q));
+  const filtradas = q.length === 0 ? lista : lista.filter(n => norm(n).includes(q));
   if(filtradas.length === 0){ drop.classList.remove('open'); return; }
   drop.innerHTML = filtradas.slice(0,30).map(n =>
     '<div class="nac-item" onmousedown="selNac(\''+input.id+'\',\''+dropId+'\',\''+n+'\')">'+n+'</div>'
@@ -405,23 +417,144 @@ function cargarFicheroJSON(event){
   reader.readAsText(file);
 }
 
-function descargarJSON(){
-  const data = window._jsonCargado;
-  if(!data){ toast("⚠️ No hay datos cargados","r"); return; }
-  const v1 = data.viajero_1 || {};
-  const a  = data.alojamiento || {};
+function nombreFichero(data, ext){
+  const v1 = data.viajero_1 || {}, a = data.alojamiento || {};
   const apellido = (v1.apellido_1||"desconocido").replace(/\s+/g,"_").toLowerCase();
   const nombre   = (v1.nombre||"guest").replace(/\s+/g,"_").toLowerCase();
   const entrada  = (a.fecha_entrada||"sin-fecha").replace(/-/g,"");
-  const filename = apellido + "_" + nombre + "_" + entrada + ".json";
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
-  const url  = URL.createObjectURL(blob);
-  const a2   = document.createElement("a");
+  return apellido + "_" + nombre + "_" + entrada + "." + ext;
+}
+function descargar(filename, texto, tipo){
+  const url = URL.createObjectURL(new Blob([texto], {type:tipo}));
+  const a2  = document.createElement("a");
   a2.href = url; a2.download = filename;
   document.body.appendChild(a2); a2.click();
   document.body.removeChild(a2);
   URL.revokeObjectURL(url);
   toast("✅ Descargado: " + filename, "v");
+}
+function descargarJSON(){
+  const data = window._jsonCargado;
+  if(!data){ toast("⚠️ No hay datos cargados","r"); return; }
+  descargar(nombreFichero(data,"json"), JSON.stringify(data, null, 2), "application/json");
+}
+
+// ══ EXPORTAR A SES.HOSPEDAJES ══
+// Formato: "Alta masiva de comunicaciones" v1.1.0 (MIR, 2024), parte de viajeros, XML.
+const SES_COD = '';            // código de establecimiento SES (10 caracteres); vacío = se escribe al exportar
+const HORA_ENTRADA = '17:00:00', HORA_SALIDA = '12:00:00';
+const DOC_SES = {'DNI':'NIF','NIE':'NIE','Pasaporte / Passport':'PAS','Permiso residencia / Residence permit':'OTRO','Otro / Other':'OTRO'};
+const PARENTESCOS = [['PM','Padre o madre'],['AB','Abuelo/a'],['TI','Tío/a'],['HR','Hermano/a'],['TU','Tutor/a'],['OT','Otro']];
+// parentesco del menor respecto al titular (el manual pide el del adulto; el ejemplo oficial lo pone en el menor: se envían ambos)
+const PAR_INVERSO = {PM:'HJ',AB:'NI',TI:'SB',HR:'HR',TU:'OT',OT:'OT'};
+function iso3(t){
+  const q = norm(t); if(!q) return '';
+  const p = PAISES.find(p => p[0].toLowerCase()===q || [p[1],p[2],p[3],nombrePais(p)].some(x => norm(x)===q));
+  return p ? p[0] : '';
+}
+function pagoSES(t){
+  const q = norm(t);
+  return q.startsWith('tarjeta')?'TARJT':q.startsWith('transferencia')?'TRANS':q.startsWith('efectivo')?'EFECT':q.startsWith('plataforma')?'PLATF':'OTRO';
+}
+function edad(fnac, ref){
+  if(!fnac||!ref) return 99;
+  const [y,m,d] = fnac.split('-').map(Number), [ry,rm,rd] = ref.split('-').map(Number);
+  return ry - y - ((rm<m || (rm===m && rd<d)) ? 1 : 0);
+}
+function escXml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function hayMenores(d){
+  const e = (d.alojamiento||{}).fecha_entrada;
+  return !!((d.menor||{}).nombre) || (!!(d.viajero_2||{}).nombre && edad(d.viajero_2.fecha_nacimiento, e) < 18);
+}
+
+function panelSES(d, esc){
+  const v1 = d.viajero_1||{}, v2 = d.viajero_2||{}, m = d.menor||{};
+  const inp = (id,label,val,ph) => '<div class="f"><label>'+label+'</label><input id="ses_'+id+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'"></div>';
+  const sel = (id,label,ops,val) => '<div class="f"><label>'+label+'</label><select id="ses_'+id+'"><option value="">—</option>'+ops.map(o=>'<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+'>'+o[0]+' · '+o[1]+'</option>').join('')+'</select></div>';
+  const SEXOS = [['H','Hombre'],['M','Mujer'],['O','Otro']];
+  const bloque = (k, titulo, p, dirDe) => '<div class="vj-title" style="margin-top:.6rem">'+titulo+'</div>'+
+    (dirDe ? inp(k+'_dir','Dirección',dirDe.direccion) +
+      '<div class="g3">'+inp(k+'_cp','Código postal',dirDe.cp)+inp(k+'_muni','Municipio',dirDe.municipio)+inp(k+'_pais','País (ISO alfa-3)',iso3(dirDe.pais||dirDe.provincia_pais),'ESP')+'</div>'+
+      inp(k+'_ine','Código INE del municipio — solo si reside en España (5 cifras)','', '03031') : '') +
+    '<div class="g2">'+inp(k+'_nac','Nacionalidad (ISO alfa-3)',iso3(p.nacionalidad),'GBR')+sel(k+'_sexo','Sexo',SEXOS,p.sexo)+'</div>';
+  let h = '<div class="seccion"><div class="sec-head naranja"><span class="num">E</span> Exportar a SES.HOSPEDAJES</div><div class="sec-body">';
+  h += '<div class="aviso">Revisa y completa estos datos: son los que irán en el fichero. Países y nacionalidades van en código ISO de 3 letras (ESP, GBR, FRA…). Código INE: búscalo en ine.es → «Relación de municipios y sus códigos» (5 cifras: provincia + municipio, sin el dígito de control).</div>';
+  h += inp('cod','Código de establecimiento SES (no es el VT-…) <span class="req">*</span>',SES_COD,'0000000000');
+  h += bloque('v1','Viajero 1 — Titular', v1, v1);
+  if(v2.nombre) h += bloque('v2','Viajero 2', v2, v2.direccion ? v2 : v1);
+  if(m.nombre) h += bloque('m','Menor (dirección y contacto: los del titular)', m, null);
+  if(hayMenores(d)) h += sel('par','El titular es, respecto al menor… <span class="req">*</span>',PARENTESCOS,m.parentesco);
+  h += '<div id="ses-errores" class="aviso" style="display:none;background:#FEF2F2;border-color:#FECACA;color:#991B1B"></div>';
+  h += '<button class="btn-sec" style="background:#92400E;color:#fff" onclick="exportarSES()">📤 Descargar XML para SES / Download SES file</button>';
+  return h + '</div></div>';
+}
+
+function exportarSES(){
+  const d = window._jsonCargado;
+  if(!d){ toast('⚠️ No hay datos cargados','r'); return; }
+  const a = d.alojamiento||{}, v1 = d.viajero_1||{}, v2 = d.viajero_2||{}, m = d.menor||{}, dec = d.declaracion||{};
+  const g = id => v('ses_'+id);
+  const entrada = a.fecha_entrada, salida = a.fecha_salida;
+  const err = [];
+  const cod = g('cod');
+  if(!cod || cod.length > 10) err.push('Código de establecimiento SES (obligatorio, máx. 10 caracteres)');
+  if(!entrada || !salida) err.push('Fechas de entrada y salida');
+
+  const dir = k => ({direccion:g(k+'_dir'), cp:g(k+'_cp'), muni:g(k+'_muni'), pais:g(k+'_pais').toUpperCase(), ine:g(k+'_ine')});
+  const per = [{t:'Viajero 1', p:v1, ...dir('v1'), nac:g('v1_nac'), sexo:g('v1_sexo'), tel:v1.movil, tel2:v1.fijo, correo:v1.email}];
+  if(v2.nombre){
+    const c = v2.contacto||'', esMail = c.includes('@');
+    per.push({t:'Viajero 2', p:v2, ...dir('v2'), nac:g('v2_nac'), sexo:g('v2_sexo'), tel:esMail?'':c, correo:esMail?c:''});
+  }
+  if(m.nombre) per.push({t:'Menor', p:{nombre:m.nombre, apellido_1:m.apellidos, fecha_nacimiento:m.fecha_nacimiento}, ...dir('v1'), nac:g('m_nac'), sexo:g('m_sexo'), tel:v1.movil, tel2:v1.fijo, correo:v1.email});
+
+  const par = hayMenores(d) ? g('par') : '';
+  if(hayMenores(d) && !par) err.push('Parentesco del titular con el menor');
+  per.forEach((x,i) => {
+    const p = x.p, menor = edad(p.fecha_nacimiento, entrada) < 18;
+    x.doc = DOC_SES[p.tipo_documento] || '';
+    if(par) x.par = i===0 ? par : (menor ? PAR_INVERSO[par] : '');
+    const f = [];
+    if(!p.nombre) f.push('nombre');
+    if(!p.apellido_1) f.push('primer apellido');
+    if(!p.fecha_nacimiento) f.push('fecha de nacimiento');
+    if(!menor && (!x.doc || !p.num_documento)) f.push('tipo y nº de documento');
+    if((x.doc==='NIF'||x.doc==='NIE') && !p.num_soporte) f.push('nº de soporte');
+    if(x.doc==='NIF' && !p.apellido_2) f.push('segundo apellido (obligatorio con DNI)');
+    if(x.t!=='Menor'){   // el menor usa la dirección del titular, ya comprobada
+      if(!x.direccion) f.push('dirección');
+      if(!x.cp) f.push('código postal');
+      if(!/^[A-Z]{3}$/.test(x.pais)) f.push('país (3 letras)');
+      else if(x.pais==='ESP' && !/^\d{5}$/.test(x.ine)) f.push('código INE del municipio (5 cifras)');
+      else if(x.pais!=='ESP' && !x.muni) f.push('municipio');
+    }
+    if(x.nac && !/^[A-Za-z]{3}$/.test(x.nac)) f.push('nacionalidad (3 letras)');
+    if(!x.tel && !x.tel2 && !x.correo) f.push('teléfono o email');
+    if(f.length) err.push(x.t + ': ' + f.join(', '));
+  });
+
+  const box = document.getElementById('ses-errores');
+  if(err.length){
+    box.innerHTML = '<strong>Falta o es incorrecto:</strong><br>' + err.map(escXml).join('<br>');
+    box.style.display = 'block';
+    toast('⚠️ Faltan datos para SES','r');
+    return;
+  }
+  box.style.display = 'none';
+
+  const x = (tag,val) => val ? '<'+tag+'>'+escXml(val)+'</'+tag+'>' : '';
+  const ref = (norm(v1.apellido_1).replace(/[^a-z0-9]/g,'').toUpperCase() || 'HUESPED') + '-' + entrada.replace(/-/g,'');
+  const fechaContrato = dec.fecha || ((d.meta||{}).generado||'').slice(0,10) || new Date().toISOString().slice(0,10);
+  const personas = per.map(z => '<persona>' + x('rol','VI') + x('nombre',z.p.nombre) + x('apellido1',z.p.apellido_1) + x('apellido2',z.p.apellido_2) +
+    x('tipoDocumento',z.doc) + x('numeroDocumento',z.doc ? z.p.num_documento : '') + x('soporteDocumento',(z.doc==='NIF'||z.doc==='NIE') ? z.p.num_soporte : '') +
+    x('fechaNacimiento',z.p.fecha_nacimiento) + x('nacionalidad',z.nac.toUpperCase()) + x('sexo',z.sexo) +
+    '<direccion>' + x('direccion',z.direccion) + (z.pais==='ESP' ? x('codigoMunicipio',z.ine) : x('nombreMunicipio',z.muni)) + x('codigoPostal',z.cp) + x('pais',z.pais) + '</direccion>' +
+    x('telefono',z.tel) + x('telefono2',z.tel2) + x('correo',z.correo) + x('parentesco',z.par) + '</persona>').join('\n      ');
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<alt:peticion xmlns:alt="http://www.neg.hospedajes.mir.es/altaParteHospedaje">\n  <solicitud>\n    ' +
+    x('codigoEstablecimiento',cod) + '\n    <comunicacion>\n      <contrato>' + x('referencia',ref) + x('fechaContrato',fechaContrato) +
+    x('fechaEntrada',entrada+'T'+HORA_ENTRADA) + x('fechaSalida',salida+'T'+HORA_SALIDA) + x('numPersonas',String(per.length)) +
+    '<pago>' + x('tipoPago',pagoSES(a.metodo_pago)) + '</pago></contrato>\n      ' + personas + '\n    </comunicacion>\n  </solicitud>\n</alt:peticion>\n';
+  descargar(nombreFichero(d,'xml'), xml, 'application/xml');
 }
 
 function mostrarVisor(d){
@@ -437,26 +570,28 @@ function mostrarVisor(d){
 
   html+='<div class="seccion"><div class="sec-head verde"><span class="num">B</span> Viajero 1 — Titular / Main guest</div><div class="sec-body">';
   html+='<div class="g3">'+fila('Nombre / Name',v1.nombre)+fila('Apellido 1 / Last name',v1.apellido_1)+fila('Apellido 2 / 2nd last name',v1.apellido_2)+'</div>';
-  html+='<div class="g3">'+fila('F. nac. / DOB',ff(v1.fecha_nacimiento))+fila('Nacionalidad / Nationality',v1.nacionalidad)+fila('Tipo doc. / Doc. type',v1.tipo_documento)+'</div>';
-  html+='<div class="g2">'+fila('Nº documento / Doc. no.',v1.num_documento)+fila('Nº soporte / Support no.',v1.num_soporte)+'</div>';
+  html+='<div class="g3">'+fila('F. nac. / DOB',ff(v1.fecha_nacimiento))+fila('Sexo / Sex',v1.sexo)+fila('Nacionalidad / Nationality',v1.nacionalidad)+'</div>';
+  html+='<div class="g3">'+fila('Tipo doc. / Doc. type',v1.tipo_documento)+fila('Nº documento / Doc. no.',v1.num_documento)+fila('Nº soporte / Support no.',v1.num_soporte)+'</div>';
   html+=fila('Dirección / Address',v1.direccion);
-  html+='<div class="g3">'+fila('Municipio / City',v1.municipio)+fila('País / Country',v1.provincia_pais)+fila('Móvil / Mobile',v1.movil)+'</div>';
-  html+='<div class="g2">'+fila('Email',v1.email)+fila('Fijo / Landline',v1.fijo)+'</div>';
+  html+='<div class="g3">'+fila('CP / Postcode',v1.cp)+fila('Municipio / City',v1.municipio)+fila('País / Country',v1.pais||v1.provincia_pais)+'</div>';
+  html+='<div class="g3">'+fila('Móvil / Mobile',v1.movil)+fila('Email',v1.email)+fila('Fijo / Landline',v1.fijo)+'</div>';
   html+='</div></div>';
 
   if(v2&&v2.nombre){
     html+='<div class="seccion"><div class="sec-head verde"><span class="num">B</span> Viajero 2 / Guest 2</div><div class="sec-body">';
     html+='<div class="g3">'+fila('Nombre / Name',v2.nombre)+fila('Apellido 1 / Last name',v2.apellido_1)+fila('Apellido 2 / 2nd last name',v2.apellido_2)+'</div>';
-    html+='<div class="g3">'+fila('F. nac. / DOB',ff(v2.fecha_nacimiento))+fila('Nacionalidad / Nationality',v2.nacionalidad)+fila('Tipo doc. / Doc. type',v2.tipo_documento)+'</div>';
-    html+='<div class="g2">'+fila('Nº documento / Doc. no.',v2.num_documento)+fila('Nº soporte / Support no.',v2.num_soporte)+'</div>';
+    html+='<div class="g3">'+fila('F. nac. / DOB',ff(v2.fecha_nacimiento))+fila('Sexo / Sex',v2.sexo)+fila('Nacionalidad / Nationality',v2.nacionalidad)+'</div>';
+    html+='<div class="g3">'+fila('Tipo doc. / Doc. type',v2.tipo_documento)+fila('Nº documento / Doc. no.',v2.num_documento)+fila('Nº soporte / Support no.',v2.num_soporte)+'</div>';
     html+=fila('Dirección / Address',v2.direccion);
-    html+='<div class="g3">'+fila('Municipio / City',v2.municipio)+fila('País / Country',v2.provincia_pais||v2.pais)+fila('Contacto / Contact',v2.contacto)+'</div>';
+    html+='<div class="g3">'+fila('CP / Postcode',v2.cp)+fila('Municipio / City',v2.municipio)+fila('País / Country',v2.pais||v2.provincia_pais)+'</div>';
+    html+=fila('Contacto / Contact',v2.contacto);
     html+='</div></div>';
   }
 
   if(m&&m.nombre){
     html+='<div class="seccion"><div class="sec-head gris"><span class="num">C</span> Menor / Minor</div><div class="sec-body">';
-    html+='<div class="g3">'+fila('Nombre / Name',m.nombre)+fila('F. nac. / DOB',ff(m.fecha_nacimiento))+fila('Parentesco / Relationship',m.parentesco)+'</div>';
+    html+='<div class="g3">'+fila('Nombre / Name',m.nombre)+fila('Apellidos / Last names',m.apellidos)+fila('F. nac. / DOB',ff(m.fecha_nacimiento))+'</div>';
+    html+=fila('El titular es su… / Main guest is their…',(PARENTESCOS.find(x=>x[0]===m.parentesco)||[0,m.parentesco])[1]);
     html+='</div></div>';
   }
 
@@ -465,6 +600,8 @@ function mostrarVisor(d){
   html+=fila('Declarante / Declarant',dec.declarante);
   html+='<div style="margin-top:.5rem;font-size:.73rem;color:'+(dec.aceptado?'#065F46':'#DC2626')+';font-weight:600">'+(dec.aceptado?'✅ Declaración aceptada / Declaration accepted':'⚠️ NO aceptada / NOT accepted')+'</div>';
   html+='</div></div>';
+
+  html+=panelSES(d,esc);
 
   const visorEl=document.getElementById('visor-formulario');
   visorEl.innerHTML='<div class="visor-banner on">✅ Datos del huésped cargados — Solo lectura / Read only</div>'+html;
@@ -486,18 +623,18 @@ function enviarWhatsApp(){
   const reqAloj=['metodo_pago','fecha_entrada','fecha_salida'];
   const vaciAloj=reqAloj.find(id=>!v(id));
   if(vaciAloj){toast('⚠️ Faltan datos del alojamiento / Missing accommodation data','r');return;}
-  const reqTit=['t_nombre','t_ap1','t_fnac','t_nac','t_tdoc','t_ndoc','t_soporte','t_dir','t_pais','t_movil','t_email','firma_lugar','firma_nombre'];
+  const reqTit=['t_nombre','t_ap1','t_fnac','t_sexo','t_nac','t_tdoc','t_ndoc','t_soporte','t_dir','t_cp','t_municipio','t_pais','t_movil','t_email','firma_lugar','firma_nombre'];
   const vaciTit=reqTit.find(id=>!v(id));
   if(vaciTit){toast('⚠️ Rellena todos los campos obligatorios / Fill all required fields','r');document.getElementById(vaciTit).focus();return;}
   if(!document.getElementById('acepto').checked){toast('⚠️ Debes aceptar la declaración / Please accept the declaration','r');return;}
 
   const data={
     alojamiento:{nombre:'Club Del Mar',nra:'VT-447908-A',direccion:'Avd. Benidorm, 18',metodo_pago:v('metodo_pago'),fecha_entrada:v('fecha_entrada'),fecha_salida:v('fecha_salida')},
-    viajero_1:{nombre:v('t_nombre'),apellido_1:v('t_ap1'),apellido_2:v('t_ap2'),fecha_nacimiento:v('t_fnac'),nacionalidad:v('t_nac'),tipo_documento:v('t_tdoc'),num_documento:v('t_ndoc'),num_soporte:v('t_soporte'),direccion:v('t_dir'),municipio:v('t_municipio'),provincia_pais:v('t_pais'),movil:v('t_movil'),email:v('t_email'),fijo:v('t_fijo')},
-    viajero_2:{nombre:v('v2_nombre'),apellido_1:v('v2_ap1'),apellido_2:v('v2_ap2'),fecha_nacimiento:v('v2_fnac'),nacionalidad:v('v2_nac'),tipo_documento:v('v2_tdoc'),num_documento:v('v2_ndoc'),num_soporte:v('v2_soporte'),direccion:v('v2_dir'),municipio:v('v2_municipio'),provincia_pais:v('v2_pais'),contacto:v('v2_contacto')},
-    menor:{nombre:v('m1_nom'),fecha_nacimiento:v('m1_fnac'),parentesco:v('m1_par')},
+    viajero_1:{nombre:v('t_nombre'),apellido_1:v('t_ap1'),apellido_2:v('t_ap2'),fecha_nacimiento:v('t_fnac'),nacionalidad:v('t_nac'),tipo_documento:v('t_tdoc'),num_documento:v('t_ndoc'),num_soporte:v('t_soporte'),sexo:v('t_sexo'),direccion:v('t_dir'),cp:v('t_cp'),municipio:v('t_municipio'),pais:v('t_pais'),movil:v('t_movil'),email:v('t_email'),fijo:v('t_fijo')},
+    viajero_2:{nombre:v('v2_nombre'),apellido_1:v('v2_ap1'),apellido_2:v('v2_ap2'),fecha_nacimiento:v('v2_fnac'),nacionalidad:v('v2_nac'),tipo_documento:v('v2_tdoc'),num_documento:v('v2_ndoc'),num_soporte:v('v2_soporte'),sexo:v('v2_sexo'),direccion:v('v2_dir'),cp:v('v2_cp'),municipio:v('v2_municipio'),pais:v('v2_pais'),contacto:v('v2_contacto')},
+    menor:{nombre:v('m1_nom'),apellidos:v('m1_ap'),fecha_nacimiento:v('m1_fnac'),parentesco:v('m1_par')},
     declaracion:{lugar:v('firma_lugar'),fecha:v('firma_fecha'),declarante:v('firma_nombre'),aceptado:document.getElementById('acepto').checked},
-    meta:{generado:new Date().toISOString(),version:'1.0'}
+    meta:{generado:new Date().toISOString(),version:'1.1'}
   };
 
   const jsonStr=JSON.stringify(data);
