@@ -22,7 +22,7 @@ Usuarios: huésped y propietario, en **móvil y ordenador por igual**. Idiomas: 
 
 ## Arquitectura (no cambiar)
 - **Toda la lógica en `<carpeta>/index.html`** (HTML + CSS + JS en línea). Sin backend, sin base de datos, sin build, sin librerías ni CDN externos.
-- App instalable (PWA): `<carpeta>/manifest.webmanifest` + `<carpeta>/icons/`, con `scope` `./` (su propia carpeta). Se abre en `?modo=propietario`. Sin service worker a propósito: así cada cambio publicado llega sin cachés viejas. Si se cambia el icono, regenerar los tres PNG (192, 512 y 180 para iPhone).
+- App instalable (PWA): `<carpeta>/manifest.webmanifest` + `<carpeta>/icons/`, con `scope` `./` (su propia carpeta). Instalables en móvil y en Windows (Chrome/Edge: icono de instalar en la barra de direcciones), comprobado con Chromium; no hace falta nada específico de Windows. Se abre en `?modo=propietario`. Sin service worker a propósito: así cada cambio publicado llega sin cachés viejas. Si se cambia el icono, regenerar los tres PNG (192, 512 y 180 para iPhone).
 - Constantes al inicio del `<script>`: `WA_NUM`, `BASE_URL`.
 - El JSON que viaja por WhatsApp tiene la forma `{alojamiento, viajero_1, viajero_2, menor, declaracion, meta}` (`meta.version`, actual `1.2`, que añade `viajero_2.parentesco`; la `1.0` usaba `provincia_pais` en vez de `pais`/`cp`/`sexo`). Si cambia un campo, cambiar a la vez `enviarWhatsApp()` (genera) y `mostrarVisor()` (lee), y subir `meta.version`; el visor debe seguir leyendo JSON antiguos.
 
@@ -45,7 +45,6 @@ Probar con Playwright (Chromium ya instalado) sobre el `index.html` local de la 
 
 ## Pendientes
 - Poner el código de establecimiento SES en `SES_COD` cuando el propietario lo tenga.
-- Acceso directo / app en el ordenador: la misma PWA se instala desde Chrome o Edge (icono de instalar en la barra de direcciones).
 
 ## Exportación SES.HOSPEDAJES
 - Formato: XML de «Alta masiva de comunicaciones» v1.1.0 (Ministerio del Interior, 2024), parte de viajeros, namespace `http://www.neg.hospedajes.mir.es/altaParteHospedaje`. El orden de las etiquetas sigue la plantilla oficial: no cambiarlo.
