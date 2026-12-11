@@ -175,7 +175,7 @@ header p{font-size:.68rem;color:#93C5FD;margin-top:.25rem;line-height:1.4}
   <div class="seccion">
     <div class="sec-head verde"><span class="num">B</span> Datos de los viajeros / Guest details — máx. 5</div>
     <div class="sec-body">
-      <div class="aviso">Hasta 5 personas en total, adultos o niños. El Viajero 1 es el titular (adulto). Para niños menores de 14 basta con nombre, apellidos, fecha de nacimiento y parentesco. / Up to 5 people, adults or children. Guest 1 is the main contact (adult). For children under 14, name, surname, date of birth and relationship are enough.</div>
+      <div class="aviso">Hasta 5 personas en total, adultos o niños. El Viajero 1 es el titular (adulto). Menores de 18: indicar el parentesco con el titular. Desde 14 años: también el documento. / Up to 5 people, adults or children. Guest 1 is the main contact (adult). Under 18: relationship with the main guest. Aged 14+: ID document too.</div>
 
       <!-- VIAJERO 1 -->
       <div class="viajero-block">
@@ -298,7 +298,7 @@ function bloqueViajero(n){
     '<div class="g3">'+f('nombre','Nombre <span class="en">/ First name</span>')+f('ap1','Primer apellido <span class="en">/ Last name</span>')+f('ap2','Segundo apellido <span class="en">/ 2nd last name</span>')+'</div>'+
     '<div class="g3">'+f('fnac','Fecha nacimiento <span class="en">/ Date of birth</span>',' type="date"')+
       '<div class="f"><label>Sexo <span class="en">/ Sex</span></label><select id="'+k+'_sexo">'+SEXO_OPS+'</select></div>'+lista('nac','Nacionalidad <span class="en">/ Nationality</span>','')+'</div>'+
-    '<div class="f"><label>Si es menor de 14: el titular es su… <span class="en">/ If under 14: main guest is their…</span></label><select id="'+k+'_par"><option value="">—</option>'+PARENTESCOS.map(p=>'<option value="'+p[0]+'">'+p[1]+'</option>').join('')+'</select></div>'+
+    '<div class="f"><label>Si es menor de 18: el titular es su… <span class="en">/ If under 18: main guest is their…</span></label><select id="'+k+'_par"><option value="">—</option>'+PARENTESCOS.map(p=>'<option value="'+p[0]+'">'+p[1]+'</option>').join('')+'</select></div>'+
     '<div class="aviso-bloq" style="margin-top:.4rem">Desde 14 años / Aged 14+: documento y, si vive en otra dirección, su dirección. / ID document and, if different, home address.</div>'+
     '<div class="g3"><div class="f"><label>Tipo documento <span class="en">/ Doc. type</span></label><select id="'+k+'_tdoc">'+DOCS+'</select></div>'+
       f('ndoc','Nº documento <span class="en">/ Doc. number</span>')+f('soporte','Nº soporte <span class="en">/ Support no.</span> <span class="hint">Solo DNI/NIE · Only Spanish ID</span>')+'</div>'+
@@ -441,7 +441,9 @@ function edad(fnac, ref){
   return ry - y - ((rm<m || (rm===m && rd<d)) ? 1 : 0);
 }
 function escXml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function esMenor(p, entrada){ return edad(p.fecha_nacimiento, entrada) < 14; }
+function esMenor(p, entrada){ return edad(p.fecha_nacimiento, entrada) < 18; }   // parentesco (manual SES)
+// documento desde 14 años (decisión del propietario; el SES solo lo exige a mayores de 18)
+function pideDoc(p, entrada){ return edad(p.fecha_nacimiento, entrada) >= 14; }
 // el viajero sin dirección propia usa la del titular (igual que el menor en Club Del Mar)
 function usaDirTitular(p, i){ return i>0 && !p.direccion; }
 
@@ -496,7 +498,7 @@ function exportarSES(){
     if(!p.nombre) f.push('nombre');
     if(!p.apellido_1) f.push('primer apellido');
     if(!p.fecha_nacimiento) f.push('fecha de nacimiento');
-    if(!x.menor && (!x.doc || !p.num_documento)) f.push('tipo y nº de documento');
+    if(pideDoc(p,entrada) && (!x.doc || !p.num_documento)) f.push('tipo y nº de documento');
     if((x.doc==='NIF'||x.doc==='NIE') && !p.num_soporte) f.push('nº de soporte');
     if(x.doc==='NIF' && !p.apellido_2) f.push('segundo apellido (obligatorio con DNI)');
     if(i>0 && x.menor && !x.parMenor) f.push('parentesco del titular con el menor');
@@ -597,7 +599,7 @@ function enviarWhatsApp(){
 
   const entrada=v('fecha_entrada');
   const viajeros=[{nombre:v('t_nombre'),apellido_1:v('t_ap1'),apellido_2:v('t_ap2'),fecha_nacimiento:v('t_fnac'),sexo:v('t_sexo'),nacionalidad:v('t_nac'),tipo_documento:v('t_tdoc'),num_documento:v('t_ndoc'),num_soporte:v('t_soporte'),direccion:v('t_dir'),cp:v('t_cp'),municipio:v('t_municipio'),pais:v('t_pais'),movil:v('t_movil'),email:v('t_email'),fijo:v('t_fijo')}];
-  if(edad(viajeros[0].fecha_nacimiento,entrada)<18){ falta('t_fnac','El titular debe ser mayor de edad / Main guest must be 18+'); return; }
+  if(esMenor(viajeros[0],entrada)){ falta('t_fnac','El titular debe ser mayor de edad / Main guest must be 18+'); return; }
   for(let n=2;n<=MAX_VIAJEROS;n++){
     const k='v'+n, g=id=>v(k+'_'+id);
     if(!g('nombre')) continue;
@@ -605,10 +607,9 @@ function enviarWhatsApp(){
     const vj='Viajero '+n+' / Guest '+n+': ';
     if(!p.apellido_1){ falta(k+'_ap1',vj+'falta apellido / missing last name'); return; }
     if(!p.fecha_nacimiento){ falta(k+'_fnac',vj+'falta fecha de nacimiento / missing date of birth'); return; }
-    if(esMenor(p,entrada)){
-      if(!p.parentesco){ falta(k+'_par',vj+'indica el parentesco / select relationship'); return; }
-    } else {
-      p.parentesco='';
+    if(!esMenor(p,entrada)) p.parentesco='';
+    else if(!p.parentesco){ falta(k+'_par',vj+'indica el parentesco / select relationship'); return; }
+    if(pideDoc(p,entrada)){
       if(!p.tipo_documento||!p.num_documento){ falta(k+'_tdoc',vj+'falta el documento / missing ID document'); return; }
       if(['DNI','NIE'].includes(p.tipo_documento) && !p.num_soporte){ falta(k+'_soporte',vj+'falta el nº de soporte / missing support number'); return; }
     }

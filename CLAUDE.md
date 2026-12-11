@@ -47,7 +47,7 @@ Probar con Playwright (Chromium ya instalado) sobre `index.html` local:
 ## Exportación SES.HOSPEDAJES
 - Formato: XML de «Alta masiva de comunicaciones» v1.1.0 (Ministerio del Interior, 2024), parte de viajeros, namespace `http://www.neg.hospedajes.mir.es/altaParteHospedaje`. El orden de las etiquetas sigue la plantilla oficial: no cambiarlo.
 - Constantes: `SES_COD` (código de establecimiento SES, aún vacío → se escribe al exportar), `HORA_ENTRADA` 17:00, `HORA_SALIDA` 12:00.
-- Decisiones tomadas: referencia = APELLIDO-AAAAMMDD de entrada; fecha de contrato = fecha de la declaración; todas las personas con rol `VI`; menor = menos de 14 años (a la fecha de entrada; desde 14 se pide documento); el menor usa la dirección y contacto del titular; el parentesco se envía en el titular (p. ej. `PM`) y el inverso en el menor (`HJ`), porque el manual y el ejemplo oficial se contradicen; «Permiso de residencia» → `OTRO`.
+- Decisiones tomadas: referencia = APELLIDO-AAAAMMDD de entrada; fecha de contrato = fecha de la declaración; todas las personas con rol `VI`; edades a la fecha de entrada: parentesco si hay menores de 18 (manual SES v1.1.0); documento desde 14 años (decisión del propietario; el manual SES solo lo exige a mayores de edad, el RD 933/2021 art. 4.2 pone el corte de firma en 14); el menor usa la dirección y contacto del titular; el parentesco se envía en el titular (p. ej. `PM`) y el inverso en el menor (`HJ`), porque el manual y el ejemplo oficial se contradicen; «Permiso de residencia» → `OTRO`.
 - Países y nacionalidades: tabla `PAISES` (ISO 3166-1 alfa-3, validada con la lista ISO). El código INE del municipio (residentes en España) se escribe a mano al exportar.
 - No verificado: que el portal acepte el fichero; la primera vez, subir uno de prueba y revisar los errores que marque.
 
@@ -55,6 +55,6 @@ Probar con Playwright (Chromium ya instalado) sobre `index.html` local:
 - Copia independiente en `gongora4/index.html` (+ su `manifest.webmanifest`, con sus propios iconos en `gongora4/icons/`). URL: https://clubdelmar.github.io/Registro/gongora4/ . Club Del Mar no se toca.
 - Hasta 5 personas (`MAX_VIAJEROS`), adultos o niños; el titular debe ser mayor de edad. Datos fijos en la constante `ALOJ` (NRA `VT-469729-A`, Calle Góngora, 4). Icono propio verde «Gon» en `gongora4/icons/`.
 - JSON propio `{alojamiento, viajeros:[…], declaracion, meta}` con `meta.version` `2.0`; sin campos vacíos para acortar el mensaje. El visor rechaza JSON de Club Del Mar.
-- Menor = menos de 14 años a la fecha de entrada: solo nombre, apellido, fecha de nacimiento y parentesco. Viajero sin dirección o contacto propio → usa los del titular. El titular lleva el parentesco del primer menor.
+- Menores de 18: parentesco obligatorio. Documento desde 14 años. Menores de 14: solo nombre, apellido, fecha de nacimiento y parentesco. Viajero sin dirección o contacto propio → usa los del titular. El titular lleva el parentesco del primer menor.
 - Mensaje de 5 viajeros ≈ 1.350 caracteres (URL ≈ 2.200). Plan B en la página: botón «Copiar mensaje» por si WhatsApp abre el chat vacío o lo corta.
 - Un arreglo en la parte común (SES, países…) hay que hacerlo en los dos `index.html`.

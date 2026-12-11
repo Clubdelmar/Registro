@@ -457,7 +457,7 @@ function edad(fnac, ref){
 function escXml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function hayMenores(d){
   const e = (d.alojamiento||{}).fecha_entrada;
-  return !!((d.menor||{}).nombre) || (!!(d.viajero_2||{}).nombre && edad(d.viajero_2.fecha_nacimiento, e) < 14);
+  return !!((d.menor||{}).nombre) || (!!(d.viajero_2||{}).nombre && edad(d.viajero_2.fecha_nacimiento, e) < 18);
 }
 
 function panelSES(d, esc){
@@ -504,14 +504,15 @@ function exportarSES(){
   const par = hayMenores(d) ? g('par') : '';
   if(hayMenores(d) && !par) err.push('Parentesco del titular con el menor');
   per.forEach((x,i) => {
-    const p = x.p, menor = edad(p.fecha_nacimiento, entrada) < 14;
+    const p = x.p, menor = edad(p.fecha_nacimiento, entrada) < 18;   // parentesco: menor de edad (manual SES)
     x.doc = DOC_SES[p.tipo_documento] || '';
     if(par) x.par = i===0 ? par : (menor ? PAR_INVERSO[par] : '');
     const f = [];
     if(!p.nombre) f.push('nombre');
     if(!p.apellido_1) f.push('primer apellido');
     if(!p.fecha_nacimiento) f.push('fecha de nacimiento');
-    if(!menor && (!x.doc || !p.num_documento)) f.push('tipo y nº de documento');
+    // documento desde 14 años (decisión del propietario; el SES solo lo exige a mayores de edad)
+    if(edad(p.fecha_nacimiento, entrada) >= 14 && (!x.doc || !p.num_documento)) f.push('tipo y nº de documento');
     if((x.doc==='NIF'||x.doc==='NIE') && !p.num_soporte) f.push('nº de soporte');
     if(x.doc==='NIF' && !p.apellido_2) f.push('segundo apellido (obligatorio con DNI)');
     if(x.t!=='Menor'){   // el menor usa la dirección del titular, ya comprobada
