@@ -423,6 +423,7 @@ function descargarJSON(){
 // Formato: "Alta masiva de comunicaciones" v1.1.0 (MIR, 2024), parte de viajeros, XML.
 const SES_COD = '';            // código de establecimiento SES (10 caracteres); vacío = se escribe al exportar
 const HORA_ENTRADA = '17:00:00', HORA_SALIDA = '12:00:00';
+const NUM_HABITACIONES = '2', INTERNET = 'true';   // datos fijos del piso (anexo I RD 933/2021); wifi: sí
 const DOC_SES = {'DNI':'NIF','NIE':'NIE','Pasaporte / Passport':'PAS','Permiso residencia / Residence permit':'OTRO','Otro / Other':'OTRO'};
 // parentesco del menor respecto al titular (el manual pide el del adulto; el ejemplo oficial lo pone en el menor: se envían ambos)
 const PAR_INVERSO = {PM:'HJ',AB:'NI',TI:'SB',HR:'HR',TU:'OT',OT:'OT'};
@@ -533,7 +534,7 @@ function exportarSES(){
     x('telefono',z.tel) + x('telefono2',z.tel2) + x('correo',z.correo) + x('parentesco',z.par) + '</persona>').join('\n      ');
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<alt:peticion xmlns:alt="http://www.neg.hospedajes.mir.es/altaParteHospedaje">\n  <solicitud>\n    ' +
     x('codigoEstablecimiento',cod) + '\n    <comunicacion>\n      <contrato>' + x('referencia',ref) + x('fechaContrato',fechaContrato) +
-    x('fechaEntrada',entrada+'T'+HORA_ENTRADA) + x('fechaSalida',salida+'T'+HORA_SALIDA) + x('numPersonas',String(per.length)) +
+    x('fechaEntrada',entrada+'T'+HORA_ENTRADA) + x('fechaSalida',salida+'T'+HORA_SALIDA) + x('numPersonas',String(per.length)) + x('numHabitaciones',NUM_HABITACIONES) + x('internet',INTERNET) +
     '<pago>' + x('tipoPago',pagoSES(a.metodo_pago)) + '</pago></contrato>\n      ' + personas + '\n    </comunicacion>\n  </solicitud>\n</alt:peticion>\n';
   descargar(nombreFichero(d,'xml'), xml, 'application/xml');
 }
