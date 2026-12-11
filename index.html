@@ -410,8 +410,8 @@ function descargarJSON(){
   if(!data){ toast("⚠️ No hay datos cargados","r"); return; }
   const v1 = data.viajero_1 || {};
   const a  = data.alojamiento || {};
-  const apellido = (v1.apellido_1||"desconocido").replace(/s+/g,"_").toLowerCase();
-  const nombre   = (v1.nombre||"guest").replace(/s+/g,"_").toLowerCase();
+  const apellido = (v1.apellido_1||"desconocido").replace(/\s+/g,"_").toLowerCase();
+  const nombre   = (v1.nombre||"guest").replace(/\s+/g,"_").toLowerCase();
   const entrada  = (a.fecha_entrada||"sin-fecha").replace(/-/g,"");
   const filename = apellido + "_" + nombre + "_" + entrada + ".json";
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});

@@ -38,8 +38,5 @@ Probar con Playwright (Chromium ya instalado) sobre `index.html` local:
 3. Ida y vuelta: rellenar como huésped con datos falsos → capturar el JSON del mensaje → pegarlo en el visor → no se pierde ningún dato. También el enlace generado rellena fechas y pago.
 4. Revisar el texto del mensaje de WhatsApp que se genera (interceptar `window.open`, no abrir WhatsApp).
 
-## Errores conocidos
-- `descargarJSON()`: `.replace(/s+/g,"_")` debería ser `/\s+/g` (ahora sustituye la letra «s», no los espacios, en el nombre del fichero).
-
 ## Pendientes
 - **Exportar para SES.HOSPEDAJES**: generar un fichero en el formato de carga del Ministerio del Interior a partir del JSON. Antes de implementarlo, verificar el formato oficial vigente (no suponerlo).
