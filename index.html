@@ -173,7 +173,7 @@ header p{font-size:.68rem;color:#93C5FD;margin-top:.25rem;line-height:1.4}
 
   <!-- B. VIAJEROS -->
   <div class="seccion">
-    <div class="sec-head verde"><span class="num">B</span> Datos de los viajeros / Guest details — (+16 años/years)</div>
+    <div class="sec-head verde"><span class="num">B</span> Datos de los viajeros / Guest details — (desde 14 años / aged 14+)</div>
     <div class="sec-body">
       <div class="aviso">Rellena los datos de cada viajero adulto. El Viajero 1 es el titular. / Fill in the details of each adult guest. Guest 1 is the main contact.</div>
 
@@ -253,7 +253,7 @@ header p{font-size:.68rem;color:#93C5FD;margin-top:.25rem;line-height:1.4}
 
   <!-- C. MENORES -->
   <div class="seccion">
-    <div class="sec-head gris"><span class="num">C</span> Menores de 16 años / Under 16</div>
+    <div class="sec-head gris"><span class="num">C</span> Menores de 14 años / Under 14</div>
     <div class="sec-body">
       <div class="aviso">Sin documento obligatorio. Deja en blanco si no hay menores. / No ID required. Leave blank if no minors.</div>
       <div class="g2">
@@ -457,7 +457,7 @@ function edad(fnac, ref){
 function escXml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function hayMenores(d){
   const e = (d.alojamiento||{}).fecha_entrada;
-  return !!((d.menor||{}).nombre) || (!!(d.viajero_2||{}).nombre && edad(d.viajero_2.fecha_nacimiento, e) < 18);
+  return !!((d.menor||{}).nombre) || (!!(d.viajero_2||{}).nombre && edad(d.viajero_2.fecha_nacimiento, e) < 14);
 }
 
 function panelSES(d, esc){
@@ -504,7 +504,7 @@ function exportarSES(){
   const par = hayMenores(d) ? g('par') : '';
   if(hayMenores(d) && !par) err.push('Parentesco del titular con el menor');
   per.forEach((x,i) => {
-    const p = x.p, menor = edad(p.fecha_nacimiento, entrada) < 18;
+    const p = x.p, menor = edad(p.fecha_nacimiento, entrada) < 14;
     x.doc = DOC_SES[p.tipo_documento] || '';
     if(par) x.par = i===0 ? par : (menor ? PAR_INVERSO[par] : '');
     const f = [];
