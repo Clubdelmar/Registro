@@ -202,7 +202,7 @@ table.tm{width:100%;border-collapse:collapse;font-size:.76rem;min-width:320px}
             <select id="t_tdoc"><option value="">—</option><option>DNI</option><option>NIE</option><option>Pasaporte / Passport</option><option>Permiso residencia / Residence permit</option><option>Otro / Other</option></select>
           </div>
           <div class="f"><label>Nº documento <span class="en">/ Doc. number</span> <span class="req">*</span></label><input id="t_ndoc" placeholder="12345678A"></div>
-          <div class="f"><label>Nº soporte <span class="en">/ Support no.</span> <span class="req">*</span> <span class="hint">Reverso DNI/NIE</span></label><input id="t_soporte" placeholder="AAA000000"></div>
+          <div class="f"><label>Nº soporte <span class="en">/ Support no.</span> <span class="hint">Solo DNI/NIE · Only Spanish ID</span></label><input id="t_soporte" placeholder="AAA000000"></div>
         </div>
         <div class="f"><label>Dirección habitual <span class="en">/ Home address</span> <span class="req">*</span></label><input id="t_dir" placeholder="Calle/Street, número/number..."></div>
         <div class="g3">
@@ -240,7 +240,7 @@ table.tm{width:100%;border-collapse:collapse;font-size:.76rem;min-width:320px}
             <select id="v2_tdoc"><option value="">—</option><option>DNI</option><option>NIE</option><option>Pasaporte / Passport</option><option>Permiso residencia / Residence permit</option><option>Otro / Other</option></select>
           </div>
           <div class="f"><label>Nº documento <span class="en">/ Doc. number</span></label><input id="v2_ndoc"></div>
-          <div class="f"><label>Nº soporte <span class="en">/ Support no.</span> <span class="hint">Reverso DNI/NIE</span></label><input id="v2_soporte"></div>
+          <div class="f"><label>Nº soporte <span class="en">/ Support no.</span> <span class="hint">Solo DNI/NIE · Only Spanish ID</span></label><input id="v2_soporte"></div>
         </div>
         <div class="f"><label>Dirección habitual <span class="en">/ Home address</span></label><input id="v2_dir"></div>
         <div class="g3">
@@ -623,9 +623,11 @@ function enviarWhatsApp(){
   const reqAloj=['metodo_pago','fecha_entrada','fecha_salida'];
   const vaciAloj=reqAloj.find(id=>!v(id));
   if(vaciAloj){toast('⚠️ Faltan datos del alojamiento / Missing accommodation data','r');return;}
-  const reqTit=['t_nombre','t_ap1','t_fnac','t_sexo','t_nac','t_tdoc','t_ndoc','t_soporte','t_dir','t_cp','t_municipio','t_pais','t_movil','t_email','firma_lugar','firma_nombre'];
+  const reqTit=['t_nombre','t_ap1','t_fnac','t_sexo','t_nac','t_tdoc','t_ndoc','t_dir','t_cp','t_municipio','t_pais','t_movil','t_email','firma_lugar','firma_nombre'];
   const vaciTit=reqTit.find(id=>!v(id));
   if(vaciTit){toast('⚠️ Rellena todos los campos obligatorios / Fill all required fields','r');document.getElementById(vaciTit).focus();return;}
+  // SES solo exige nº de soporte con DNI o NIE
+  if(['DNI','NIE'].includes(v('t_tdoc')) && !v('t_soporte')){toast('⚠️ Falta el nº de soporte del DNI/NIE / Missing ID support number','r');document.getElementById('t_soporte').focus();return;}
   if(!document.getElementById('acepto').checked){toast('⚠️ Debes aceptar la declaración / Please accept the declaration','r');return;}
 
   const data={
