@@ -44,11 +44,11 @@ Probar con Playwright (Chromium ya instalado) sobre el `index.html` local de la 
 4. Revisar el texto del mensaje de WhatsApp que se genera (interceptar `window.open`, no abrir WhatsApp).
 
 ## Pendientes
-- Poner el código de establecimiento SES en `SES_COD` cuando el propietario lo tenga.
+- Poner el código de establecimiento SES de Góngora 4 en `gongora4/index.html` (`SES_COD`) cuando el propietario lo tenga.
 
 ## Exportación SES.HOSPEDAJES
 - Formato: XML de «Alta masiva de comunicaciones» v1.1.0 (Ministerio del Interior, 2024), parte de viajeros, namespace `http://www.neg.hospedajes.mir.es/altaParteHospedaje`. El orden de las etiquetas sigue la plantilla oficial: no cambiarlo.
-- Constantes: `SES_COD` (código de establecimiento SES, aún vacío → se escribe al exportar), `HORA_ENTRADA` 17:00, `HORA_SALIDA` 12:00. `NUM_HABITACIONES` (Club Del Mar 1, Góngora 4 2) e `INTERNET` `true` (los dos tienen wifi). No se mandan los datos opcionales del pago (fecha, medio, titular, caducidad).
+- Constantes: `SES_COD` (código de establecimiento SES: Club Del Mar `0000491374`, Góngora 4 aún vacío → se escribe al exportar; sigue editable en la sección E), `HORA_ENTRADA` 17:00, `HORA_SALIDA` 12:00. `NUM_HABITACIONES` (Club Del Mar 1, Góngora 4 2) e `INTERNET` `true` (los dos tienen wifi). No se mandan los datos opcionales del pago (fecha, medio, titular, caducidad).
 - Decisiones tomadas: referencia = APELLIDO-AAAAMMDD de entrada; fecha de contrato = fecha de la declaración; todas las personas con rol `VI`; edades a la fecha de entrada: parentesco si hay menores de 18 (manual SES v1.1.0); documento desde 14 años (decisión del propietario; el manual SES solo lo exige a mayores de edad, el RD 933/2021 art. 4.2 pone el corte de firma en 14); el menor usa la dirección y contacto del titular; el parentesco se envía en el titular (p. ej. `PM`) y el inverso en el menor (`HJ`), porque el manual y el ejemplo oficial se contradicen; «Permiso de residencia» → `OTRO`.
 - Países y nacionalidades: tabla `PAISES` (ISO 3166-1 alfa-3, validada con la lista ISO). El código INE del municipio (residentes en España) se escribe a mano al exportar.
 - No verificado: que el portal acepte el fichero; la primera vez, subir uno de prueba y revisar los errores que marque.
