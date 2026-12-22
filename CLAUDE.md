@@ -1,9 +1,11 @@
-# CLAUDE.md — Registro de Viajeros · Club Del Mar
+# CLAUDE.md — Registro de Viajeros · Club Del Mar y Góngora 4
 
 ## Qué es
 Formulario web de registro legal de viajeros (RD 933/2021, SES.HOSPEDAJES) para **dos alojamientos**, una app por carpeta:
 - Club Del Mar · NRA `VT-447908-A` · Avd. Benidorm, 18 (Comunitat Valenciana).
 - Góngora 4 · NRA `VT-469729-A` · Calle Góngora, 4.
+
+Salvo que se indique otra cosa, las secciones siguientes describen Club Del Mar; lo propio de Góngora 4 está en su sección al final y en `gongora4/CLAUDE.md`.
 
 Publicado en GitHub Pages, una carpeta por alojamiento (dos apps separadas, sin ámbitos solapados):
 - Club Del Mar: `clubdelmar/` → https://clubdelmar.github.io/Registro/clubdelmar/
