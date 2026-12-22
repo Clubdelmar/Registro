@@ -1,8 +1,10 @@
 # CLAUDE.md — Registro de Viajeros · Club Del Mar
 
 ## Qué es
-Formulario web de registro legal de viajeros (RD 933/2021, SES.HOSPEDAJES) para **un único alojamiento**:
-Club Del Mar · NRA `VT-447908-A` · Avd. Benidorm, 18 (Comunitat Valenciana).
+Formulario web de registro legal de viajeros (RD 933/2021, SES.HOSPEDAJES) para **dos alojamientos**, una app por carpeta:
+- Club Del Mar · NRA `VT-447908-A` · Avd. Benidorm, 18 (Comunitat Valenciana).
+- Góngora 4 · NRA `VT-469729-A` · Calle Góngora, 4.
+
 Publicado en GitHub Pages, una carpeta por alojamiento (dos apps separadas, sin ámbitos solapados):
 - Club Del Mar: `clubdelmar/` → https://clubdelmar.github.io/Registro/clubdelmar/
 - Góngora 4: `gongora4/` → https://clubdelmar.github.io/Registro/gongora4/
@@ -55,8 +57,5 @@ Probar con Playwright (Chromium ya instalado) sobre el `index.html` local de la 
 
 ## Segundo alojamiento: Góngora 4 (`gongora4/`)
 - Copia independiente en `gongora4/index.html` (+ su `manifest.webmanifest`, con sus propios iconos en `gongora4/icons/`). URL: https://clubdelmar.github.io/Registro/gongora4/ . Club Del Mar (`clubdelmar/`) no se toca.
-- Hasta 5 personas (`MAX_VIAJEROS`), adultos o niños; el titular debe ser mayor de edad. Datos fijos en la constante `ALOJ` (NRA `VT-469729-A`, Calle Góngora, 4). Icono propio verde «Gon» en `gongora4/icons/`.
-- JSON propio `{alojamiento, viajeros:[…], declaracion, meta}` con `meta.version` `2.0`; sin campos vacíos para acortar el mensaje. El visor rechaza JSON de Club Del Mar.
-- Menores de 18: parentesco obligatorio. Documento desde 14 años. Menores de 14: solo nombre, apellido, fecha de nacimiento y parentesco. Viajero sin dirección o contacto propio → usa los del titular. El titular lleva el parentesco del primer menor.
-- Mensaje de 5 viajeros ≈ 1.350 caracteres (URL ≈ 2.200). Plan B en la página: botón «Copiar mensaje» por si WhatsApp abre el chat vacío o lo corta.
+- Detalles propios (límite de personas, JSON 2.0, reglas de menores, longitud del mensaje): `gongora4/CLAUDE.md`. Leerlo antes de tocar Góngora 4.
 - Un arreglo en la parte común (SES, países…) hay que hacerlo en los dos `index.html`.
